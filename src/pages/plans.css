@@ -29,3 +29,12 @@
 .plan-notes li:target{background:#EAE5DA;border-radius:4px}
 /* Var en nøgen main-regel på den statiske side; afgrænset, så den ikke rammer de andre sider. */
 @media(max-width:760px){.page-plans main{padding:40px 20px 72px!important}.plans-intro{grid-template-columns:1fr!important}}
+/* Plankort på mobil; tabellen bliver på bredere skærme. */
+.plan-cards{display:none}
+.plan-card{position:relative;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #0D1116;border-radius:8px;padding:22px 20px 20px}
+.plan-card .plan-cta{margin-top:12px}
+.plan-card-limits{margin:10px 0 0;border-top:1px solid #CFC8B8}
+.plan-card-limits div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #CFC8B8}
+.plan-card-limits dt{font-size:15px;color:#3A424F}
+.plan-card-limits dd{margin:0;font-family:'IBM Plex Mono',monospace;font-size:14px;text-align:right}
+@media(max-width:760px){.plan-scroll{display:none}.plan-cards{display:flex;flex-direction:column;gap:16px}.plan-notes{margin-top:-24px}}

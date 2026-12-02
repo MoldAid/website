@@ -2,7 +2,10 @@
 .video-poster svg{transition:transform .2s ease}
 .video-poster:focus-visible{outline:3px solid #3578C9;outline-offset:3px}
 @media (max-width: 600px){.vp-cap{display:none!important}.vp-play{width:64px!important;height:64px!important}.vp-play svg{width:24px;height:24px}}
-@media (max-width: 520px){.shot .shot-side{display:none!important}}
+/* Mobil: app-skærmbillederne kan ikke læses i den bredde, så trinene står som tekst. Fotoet i trin 4 bliver. */
+@media (max-width: 600px){.shot{display:none!important}}
+/* Mobil: teamkortene bliver kompakte, med et lille portræt ved siden af navnet. */
+@media (max-width: 600px){.team-card{display:grid!important;grid-template-columns:88px minmax(0,1fr);column-gap:14px!important;row-gap:6px!important;align-items:start}.team-card>*{grid-column:2}.team-card>.team-photo{grid-column:1;grid-row:1/span 3;width:88px!important;height:104px!important}.team-card>div{padding:0!important}.team-card>p{padding:0!important}.team-card>a{padding:4px 0!important;min-height:32px}.team-card text{display:none}}
 
 /* Kilen over herobilledet: kobberet løber ned gennem kilen og fylder faktapanelet. */
 @keyframes mh-inject{from{background-size:100% 0%}to{background-size:100% calc(100% + 24px)}}

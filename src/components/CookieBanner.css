@@ -19,8 +19,15 @@
 .cookie-cat strong{font-weight:600}
 .cookie-cat > span > span{color:#5A6270;font-size:14px}
 .cookie-save{display:flex;align-items:center;gap:16px;margin-top:4px}
+.cookie-short{display:none}
+/* Mobil: en smal bjælke langs bunden med kort tekst og knapperne på én række. */
 @media (max-width: 600px){
-  .cookie{left:8px;right:8px;bottom:8px;padding:16px}
-  .cookie-actions{width:100%}
-  .cookie-actions .cookie-btn{flex:1;min-width:0}
+  .cookie{left:0;right:0;bottom:0;border-width:1px 0 0;border-radius:12px 12px 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));font-size:14px;line-height:1.4}
+  .cookie-main{gap:10px}
+  .cookie h2{font-size:18px;margin:0 0 2px}
+  .cookie-long{display:none}
+  .cookie-short{display:block}
+  .cookie-actions{width:100%;gap:8px;flex-wrap:nowrap}
+  .cookie-actions .cookie-btn{flex:1;min-width:0;min-height:44px;padding:0 12px}
+  .cookie-link{padding:12px 4px}
 }

@@ -121,6 +121,31 @@ export function PlansPage() {
             </div>
           </div>
 
+          {/* På mobil: ét kort pr. plan i stedet for en tabel, der skal rulles sidelæns. */}
+          <div className="plan-cards">
+            {PLANS.map((p) => (
+              <PlanHead key={p.id} plan={p} billing={billing} className="plan-card">
+                <dl className="plan-card-limits">
+                  {LIMITS.map((row) => (
+                    <div key={row.key}>
+                      <dt>{row.label}</dt>
+                      <dd>
+                        {p.limits[row.key]}
+                        {row.key === 'storage' && (
+                          <sup className="note-ref">
+                            <a href={`#storage-note-${p.storageNote}`} aria-label={`See storage note ${p.storageNote}`}>
+                              {p.storageNote}
+                            </a>
+                          </sup>
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </PlanHead>
+            ))}
+          </div>
+
           <ol className="plan-notes" aria-label="Storage notes">
             {STORAGE_NOTES.map((note) => (
               <li key={note.n} id={`storage-note-${note.n}`}>

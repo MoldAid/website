@@ -31,7 +31,7 @@ export function Team() {
               The people behind MoldAid.
             </h2>
             <p style={{ margin: '0', fontSize: '19px', color: '#2A313C', maxWidth: '620px' }}>
-              A dedictated and very experienced team with one goal: putting mold design in the hands of the engineers
+              A dedicated and very experienced team with one goal: putting mold design in the hands of the engineers
               who print and mold in-house.
             </p>
           </div>
@@ -43,6 +43,7 @@ export function Team() {
             }}
           >
             <div
+              className="team-card"
               style={{
                 border: '1px solid #0D1116',
                 borderRadius: '8px',
@@ -54,6 +55,7 @@ export function Team() {
               }}
             >
               <svg
+                className="team-photo"
                 viewBox="0 0 300 280"
                 width="100%"
                 height="280"
@@ -159,6 +161,7 @@ export function Team() {
               </a>
             </div>
             <div
+              className="team-card"
               style={{
                 border: '1px solid #0D1116',
                 borderRadius: '8px',
@@ -170,6 +173,7 @@ export function Team() {
               }}
             >
               <svg
+                className="team-photo"
                 viewBox="0 0 300 280"
                 width="100%"
                 height="280"
@@ -275,6 +279,7 @@ export function Team() {
               </a>
             </div>
             <div
+              className="team-card"
               style={{
                 border: '1px solid #0D1116',
                 borderRadius: '8px',
@@ -286,6 +291,7 @@ export function Team() {
               }}
             >
               <img
+                className="team-photo"
                 src="/assets/img/team/hans-peter-vith.webp"
                 alt="Hans Peter Vith, CTO of MoldAid"
                 style={{

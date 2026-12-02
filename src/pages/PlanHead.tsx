@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { eur, yearlyMonthly, type Billing, type Plan } from '../lib/pricing';
 
@@ -45,10 +46,23 @@ export function OrderButton({ plan, billing }: { plan: Plan; billing: Billing })
   );
 }
 
-export function PlanHead({ plan, billing, last }: { plan: Plan; billing: Billing; last?: boolean }) {
+export function PlanHead({
+  plan,
+  billing,
+  last,
+  className = 'plan-head',
+  children,
+}: {
+  plan: Plan;
+  billing: Billing;
+  last?: boolean;
+  className?: string;
+  /** Vises over bestil-knappen; kortene på mobil viser grænserne her. */
+  children?: ReactNode;
+}) {
   const yearly = billing === 'yearly' && plan.subscription && plan.price !== null;
   return (
-    <div className="plan-head" style={last ? { borderRight: '0' } : undefined}>
+    <div className={className} style={last ? { borderRight: '0' } : undefined}>
       <div style={tagStyle}>{plan.tag}</div>
       {plan.id === 'advanced' && <span className="plan-badge">MOST CHOSEN</span>}
       {yearly ? (
@@ -68,6 +82,7 @@ export function PlanHead({ plan, billing, last }: { plan: Plan; billing: Billing
           <span style={unitStyle}>{plan.unit}</span>
         </>
       )}
+      {children}
       <OrderButton plan={plan} billing={billing} />
     </div>
   );

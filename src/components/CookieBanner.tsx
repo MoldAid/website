@@ -66,10 +66,14 @@ export function CookieBanner() {
         <div className="cookie-main">
           <div className="cookie-text">
             <h2 id="cookie-h">Cookies on moldaid.com</h2>
-            <p>
+            <p className="cookie-long">
               We only use what is needed to run the site. With your consent we may later add statistics to see how the
               site is used. You can change your choice at any time under <em>Cookie settings</em> at the bottom of every
               page. <Link to="/privacy">Privacy policy</Link>
+            </p>
+            {/* På mobil fylder den lange tekst en tredjedel af skærmen. Samme indhold, færre ord. */}
+            <p className="cookie-short">
+              Only what the site needs. Statistics only with your consent. <Link to="/privacy">Privacy</Link>
             </p>
           </div>
           <div className="cookie-actions">
