@@ -13,13 +13,13 @@ export function NotFoundPage() {
               margin: 0,
               fontFamily: "'Barlow Condensed', sans-serif",
               fontWeight: 700,
-              fontSize: 'clamp(44px, 7vw, 100px)',
+              fontSize: 'clamp(40px, 7vw, 100px)',
               lineHeight: 0.84,
             }}
           >
             Page not found.
           </h1>
-          <p style={{ margin: 0, fontSize: '20px', color: '#2A313C' }}>
+          <p style={{ margin: 0, fontSize: 'clamp(18px, 1.6vw, 20px)', color: '#2A313C' }}>
             The page you were looking for isn't here. <Link to="/">Go to the front page</Link>.
           </p>
         </div>

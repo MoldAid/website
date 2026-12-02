@@ -100,7 +100,7 @@ export function Hero() {
                 maxWidth: '1000px',
                 fontFamily: "'Barlow Condensed', sans-serif",
                 fontWeight: '700',
-                fontSize: 'clamp(56px, 9vw, 136px)',
+                fontSize: 'clamp(46px, 9vw, 136px)',
                 lineHeight: '0.84',
                 letterSpacing: '-0.015em',
                 color: '#F4F1EA',
@@ -111,7 +111,7 @@ export function Hero() {
               in <span style={{ color: '#C98548' }}>minutes</span>,<br />
               not hours.
             </h1>
-            <p style={{ margin: '8px 0 0', maxWidth: '520px', fontSize: '20px', lineHeight: '1.5', color: '#D5DAE2' }}>
+            <p style={{ margin: '8px 0 0', maxWidth: '520px', fontSize: 'clamp(18px, 1.6vw, 20px)', lineHeight: '1.5', color: '#D5DAE2' }}>
               Upload your part as a STEP file. MoldAid Studio turns it into a printable injection mold with split line, gate
               and vents, ready for your own printer and molding machine.
             </p>

@@ -13,15 +13,15 @@
 .plan-cta.line{background:#FFFFFF;color:#0D1116;border:1px solid #0D1116;box-shadow:none}.plan-cta.line:hover{background:#F2EADC;color:#0D1116}
 .plan-order{border-right:1px solid #CFC8B8;padding:20px 18px;display:flex;background:#F2EADC}
 .plan-order .plan-cta{flex:1;margin:0}
-.plan-badge{align-self:flex-start;background:#94592A;color:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;padding:3px 8px;border-radius:3px}
+.plan-badge{align-self:flex-start;background:#94592A;color:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;padding:3px 8px;border-radius:3px}
 /* «This is what you get»: funktionerne er ens i alle planer, så de står som en liste og ikke som tabel. */
 .included{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));border-top:1px solid #0D1116;border-left:1px solid #0D1116}
 .included li{display:flex;flex-direction:column;gap:6px;padding:22px 24px;border-right:1px solid #0D1116;border-bottom:1px solid #0D1116;background:#FFFFFF}
 .included strong{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px;line-height:1.1}
 .addon{border:1px solid #CFC8B8;border-radius:8px;background:#FFFFFF;padding:24px;display:flex;flex-direction:column;gap:10px}
 /* Lagring: Yes/No i tabellen med en nummereret note under den. */
-.note-ref{font-size:11px;line-height:0;margin-left:2px}
-.note-ref a{color:#94592A;text-decoration:none;font-weight:600}
+.note-ref{font-size:12px;line-height:0;margin-left:2px}
+.note-ref a{color:#94592A;text-decoration:none;font-weight:600;display:inline-block;padding:12px 8px;margin:-12px -6px}
 .note-ref a:hover{text-decoration:underline}
 .plan-notes{margin:-24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:#3A424F}
 .plan-notes li{display:flex;gap:10px;align-items:baseline;scroll-margin-top:96px}

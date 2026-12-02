@@ -32,51 +32,51 @@ export function Faq() {
                 margin: '0',
                 fontFamily: "'Barlow Condensed', sans-serif",
                 fontWeight: '700',
-                fontSize: 'clamp(44px, 6vw, 80px)',
+                fontSize: 'clamp(34px, 4.4vw, 64px)',
                 lineHeight: '0.95',
               }}
             >
               Questions engineers ask first
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', borderTop: '1px solid #0D1116' }}>
-              <details style={{ borderBottom: '1px solid #0D1116', padding: '20px 0' }}>
-                <summary style={{ fontWeight: '600', fontSize: '19px' }}>Can I use MoldAid Studio today?</summary>
-                <p style={{ margin: '12px 0 0', color: '#3A424F' }}>
+              <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
+                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>Can I use MoldAid Studio today?</summary>
+                <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
                   MoldAid Studio is in private beta. Public release is January 2027. Try our studio to get early access.
                 </p>
               </details>
-              <details style={{ borderBottom: '1px solid #0D1116', padding: '20px 0' }}>
-                <summary style={{ fontWeight: '600', fontSize: '19px' }}>
+              <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
+                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>
                   Do I need my own printer and molding machine?
                 </summary>
-                <p style={{ margin: '12px 0 0', color: '#3A424F' }}>
+                <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
                   MoldAid Studio is built for teams that print and mold in-house. If you don't have the equipment, tell us when
                   you sign up and we'll help.
                 </p>
               </details>
-              <details style={{ borderBottom: '1px solid #0D1116', padding: '20px 0' }}>
-                <summary style={{ fontWeight: '600', fontSize: '19px' }}>Which file formats do you accept?</summary>
-                <p style={{ margin: '12px 0 0', color: '#3A424F' }}>
+              <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
+                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>Which file formats do you accept?</summary>
+                <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
                   You upload a STEP file and download the mold as STEP and STL. Part size is limited only by your
                   printer.
                 </p>
               </details>
-              <details style={{ borderBottom: '1px solid #0D1116', padding: '20px 0' }}>
-                <summary style={{ fontWeight: '600', fontSize: '19px' }}>Can I use my own resin?</summary>
-                <p style={{ margin: '12px 0 0', color: '#3A424F' }}>
+              <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
+                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>Can I use my own resin?</summary>
+                <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
                   Yes. Add your resin's data and MoldAid Studio uses it for the flow check and cost estimate. Two resins are
                   built in if you don't have your own.
                 </p>
               </details>
-              <details style={{ borderBottom: '1px solid #0D1116', padding: '20px 0' }}>
-                <summary style={{ fontWeight: '600', fontSize: '19px' }}>What does it cost?</summary>
-                <p style={{ margin: '12px 0 0', color: '#3A424F' }}>
+              <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
+                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>What does it cost?</summary>
+                <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
                   You pay per mold you download - or by subscription. See our <Link to="/plans">plans</Link>.
                 </p>
               </details>
-              <details style={{ borderBottom: '1px solid #0D1116', padding: '20px 0' }}>
-                <summary style={{ fontWeight: '600', fontSize: '19px' }}>What happens to my CAD files?</summary>
-                <p style={{ margin: '12px 0 0', color: '#3A424F' }}>
+              <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
+                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>What happens to my CAD files?</summary>
+                <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
                   They stay yours. We only access them, or use them for training or statistics, with your explicit
                   permission. See our <Link to="/privacy">privacy policy</Link>.
                 </p>

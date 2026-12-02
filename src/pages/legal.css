@@ -1,1 +1,3 @@
 @media (max-width: 860px){.legal-body{grid-column:auto!important}}
+/* Indholdslisten: hele linjen skal kunne trykkes på mobil. */
+.legal-side nav a{display:inline-block;padding:5px 0}

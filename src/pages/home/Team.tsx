@@ -24,7 +24,7 @@ export function Team() {
                 margin: '0',
                 fontFamily: "'Barlow Condensed', sans-serif",
                 fontWeight: '700',
-                fontSize: 'clamp(44px, 6vw, 80px)',
+                fontSize: 'clamp(34px, 6vw, 80px)',
                 lineHeight: '0.95',
               }}
             >
@@ -148,7 +148,7 @@ export function Team() {
                     justifyContent: 'center',
                     fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
                     fontWeight: '700',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     letterSpacing: '0',
                     textTransform: 'none',
                   }}
@@ -264,7 +264,7 @@ export function Team() {
                     justifyContent: 'center',
                     fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
                     fontWeight: '700',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     letterSpacing: '0',
                     textTransform: 'none',
                   }}
@@ -355,7 +355,7 @@ export function Team() {
                     justifyContent: 'center',
                     fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
                     fontWeight: '700',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     letterSpacing: '0',
                     textTransform: 'none',
                   }}

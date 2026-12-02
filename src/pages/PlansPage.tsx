@@ -60,7 +60,7 @@ export function PlansPage() {
                   margin: '0',
                   fontFamily: barlow,
                   fontWeight: '700',
-                  fontSize: 'clamp(52px,7vw,88px)',
+                  fontSize: 'clamp(44px,7vw,88px)',
                   lineHeight: '.88',
                 }}
               >
@@ -154,7 +154,7 @@ export function PlansPage() {
                 margin: 0,
                 fontFamily: barlow,
                 fontWeight: 700,
-                fontSize: 'clamp(40px,5vw,64px)',
+                fontSize: 'clamp(34px,5vw,64px)',
                 lineHeight: 0.95,
               }}
             >

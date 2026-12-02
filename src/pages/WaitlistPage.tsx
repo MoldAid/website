@@ -42,7 +42,7 @@ export function WaitlistPage() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '700',
-                  fontSize: 'clamp(44px, 7vw, 100px)',
+                  fontSize: 'clamp(40px, 7vw, 100px)',
                   lineHeight: '0.84',
                   letterSpacing: '-0.015em',
                   color: '#0D1116',
@@ -52,7 +52,7 @@ export function WaitlistPage() {
                 <br />
                 <span style={{ color: '#94592A' }}>waitlist</span>.
               </h1>
-              <p style={{ margin: '0', fontSize: '20px', color: '#2A313C', maxWidth: '500px' }}>
+              <p style={{ margin: '0', fontSize: 'clamp(18px, 1.6vw, 20px)', color: '#2A313C', maxWidth: '500px' }}>
                 We open access in January 2027. Waitlist members get in first, with a launch discount.
               </p>
               <div

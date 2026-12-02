@@ -18,9 +18,9 @@
 .ob-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .ob-eyebrow{display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;color:#5A6270;text-transform:uppercase}
 .ob-eyebrow::before{content:"";width:40px;height:2px;background:#B97335}
-.ob-h1{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(48px,6vw,84px);line-height:.88;letter-spacing:-.01em}
+.ob-h1{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(40px,6vw,84px);line-height:.88;letter-spacing:-.01em}
 .ob-h1 em{font-style:normal;color:#94592A}
-.ob-lead{margin:0;font-size:20px;color:#2A313C;max-width:460px}
+.ob-lead{margin:0;font-size:clamp(18px,1.6vw,20px);color:#2A313C;max-width:460px}
 .ob-list{display:flex;flex-direction:column;border-top:1px solid #0D1116}
 .ob-list div{display:flex;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid #0D1116}
 .ob-list span:first-child{font-family:'IBM Plex Mono',monospace;font-size:14px;color:#94592A}
@@ -70,7 +70,7 @@
 .ob-radio{width:22px;height:22px;border-radius:50%;border:2px solid #5A6270;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .ob-plan:has(input:checked) .ob-radio{border-color:#94592A}
 .ob-plan:has(input:checked) .ob-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:#94592A}
-.ob-badge{position:absolute;top:-13px;left:22px;background:#94592A;color:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;padding:4px 10px;border-radius:4px}
+.ob-badge{position:absolute;top:-13px;left:22px;background:#94592A;color:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;padding:4px 10px;border-radius:4px}
 .ob-feat{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#3A424F}
 .ob-feat li{display:flex;gap:10px;align-items:baseline}
 .ob-feat li::before{content:"✓";color:#94592A;font-weight:700}

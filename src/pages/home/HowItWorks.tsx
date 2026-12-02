@@ -33,7 +33,7 @@ export function HowItWorks() {
                 margin: '0',
                 fontFamily: "'Barlow Condensed', sans-serif",
                 fontWeight: '700',
-                fontSize: 'clamp(44px, 6vw, 80px)',
+                fontSize: 'clamp(34px, 6vw, 80px)',
                 lineHeight: '0.95',
                 maxWidth: '700px',
               }}
@@ -776,7 +776,7 @@ export function HowItWorks() {
                         <line x1="72" y1="88" x2="104" y2="88" />
                         <line x1="72" y1="112" x2="104" y2="112" />
                       </g>
-                      <g fontFamily="IBM Plex Mono, monospace" fontSize="10" fill="#C5CCD8">
+                      <g fontFamily="IBM Plex Mono, monospace" fontSize="12" fill="#C5CCD8">
                         <line x1="156" y1="22" x2="180" y2="13" stroke="#8E98A8" strokeWidth="1" />
                         <text x="184" y="16">
                           Gate

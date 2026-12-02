@@ -57,7 +57,7 @@ export function UseCases() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '700',
-                  fontSize: 'clamp(44px, 5.4vw, 72px)',
+                  fontSize: 'clamp(34px, 5.4vw, 72px)',
                   lineHeight: '0.95',
                 }}
               >

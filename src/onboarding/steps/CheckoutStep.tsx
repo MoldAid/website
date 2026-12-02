@@ -210,7 +210,7 @@ export function CheckoutStep() {
           background: '#F2EADC',
           padding: '2px 10px',
           fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: '11px',
+          fontSize: '12px',
           letterSpacing: '0.1em',
           color: '#5A6270',
         }}
@@ -241,7 +241,7 @@ export function CheckoutStep() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div className="ob-eyebrow">Step 4 of 4 · Payment</div>
-          <h1 className="ob-h1" style={{ fontSize: 'clamp(44px, 5vw, 72px)' }}>
+          <h1 className="ob-h1" style={{ fontSize: 'clamp(38px, 5vw, 72px)' }}>
             {setup ? (
               <>
                 Save your <em>card</em>.

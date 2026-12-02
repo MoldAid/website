@@ -23,7 +23,7 @@ export function Problem() {
               margin: '0',
               fontFamily: "'Barlow Condensed', sans-serif",
               fontWeight: '700',
-              fontSize: 'clamp(44px, 6vw, 80px)',
+              fontSize: 'clamp(34px, 6vw, 80px)',
               lineHeight: '0.95',
               maxWidth: '900px',
             }}

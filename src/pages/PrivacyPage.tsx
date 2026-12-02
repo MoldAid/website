@@ -43,7 +43,7 @@ export function PrivacyPage() {
                 margin: '0',
                 fontFamily: "'Barlow Condensed', sans-serif",
                 fontWeight: '700',
-                fontSize: 'clamp(48px, 5vw, 76px)',
+                fontSize: 'clamp(40px, 5vw, 76px)',
                 lineHeight: '0.88',
                 letterSpacing: '-0.015em',
                 color: '#0D1116',
@@ -172,7 +172,7 @@ export function PrivacyPage() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '600',
-                  fontSize: '32px',
+                  fontSize: 'clamp(26px, 2.6vw, 32px)',
                   lineHeight: '1.1',
                 }}
               >
@@ -204,7 +204,7 @@ export function PrivacyPage() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '600',
-                  fontSize: '32px',
+                  fontSize: 'clamp(26px, 2.6vw, 32px)',
                   lineHeight: '1.1',
                 }}
               >
@@ -236,7 +236,7 @@ export function PrivacyPage() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '600',
-                  fontSize: '32px',
+                  fontSize: 'clamp(26px, 2.6vw, 32px)',
                   lineHeight: '1.1',
                 }}
               >
@@ -272,7 +272,7 @@ export function PrivacyPage() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '600',
-                  fontSize: '32px',
+                  fontSize: 'clamp(26px, 2.6vw, 32px)',
                   lineHeight: '1.1',
                 }}
               >
@@ -303,7 +303,7 @@ export function PrivacyPage() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '600',
-                  fontSize: '32px',
+                  fontSize: 'clamp(26px, 2.6vw, 32px)',
                   lineHeight: '1.1',
                 }}
               >
@@ -334,7 +334,7 @@ export function PrivacyPage() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '600',
-                  fontSize: '32px',
+                  fontSize: 'clamp(26px, 2.6vw, 32px)',
                   lineHeight: '1.1',
                 }}
               >
@@ -371,7 +371,7 @@ export function PrivacyPage() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '600',
-                  fontSize: '32px',
+                  fontSize: 'clamp(26px, 2.6vw, 32px)',
                   lineHeight: '1.1',
                 }}
               >
@@ -403,7 +403,7 @@ export function PrivacyPage() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '600',
-                  fontSize: '32px',
+                  fontSize: 'clamp(26px, 2.6vw, 32px)',
                   lineHeight: '1.1',
                 }}
               >
@@ -435,7 +435,7 @@ export function PrivacyPage() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '600',
-                  fontSize: '32px',
+                  fontSize: 'clamp(26px, 2.6vw, 32px)',
                   lineHeight: '1.1',
                 }}
               >

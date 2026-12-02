@@ -227,7 +227,7 @@ export function ConfirmStep() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', maxWidth: '640px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div className="ob-eyebrow">Step 1 of 4 · Account</div>
-          <h1 className="ob-h1" style={{ fontSize: 'clamp(44px, 5vw, 72px)' }}>
+          <h1 className="ob-h1" style={{ fontSize: 'clamp(38px, 5vw, 72px)' }}>
             Confirm who <em>you</em> are.
           </h1>
         </div>

@@ -31,7 +31,7 @@ export function WhatYouNeed() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '700',
-                  fontSize: 'clamp(44px, 6vw, 80px)',
+                  fontSize: 'clamp(34px, 6vw, 80px)',
                   lineHeight: '0.95',
                 }}
               >
@@ -73,7 +73,7 @@ export function WhatYouNeed() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '170px minmax(0, 1fr)',
+                  gridTemplateColumns: 'clamp(104px, 30%, 170px) minmax(0, 1fr)',
                   borderBottom: '1px solid #0D1116',
                 }}
               >
@@ -95,7 +95,7 @@ export function WhatYouNeed() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '170px minmax(0, 1fr)',
+                  gridTemplateColumns: 'clamp(104px, 30%, 170px) minmax(0, 1fr)',
                   borderBottom: '1px solid #0D1116',
                 }}
               >
@@ -119,7 +119,7 @@ export function WhatYouNeed() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '170px minmax(0, 1fr)',
+                  gridTemplateColumns: 'clamp(104px, 30%, 170px) minmax(0, 1fr)',
                   borderBottom: '1px solid #0D1116',
                 }}
               >
@@ -141,7 +141,7 @@ export function WhatYouNeed() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '170px minmax(0, 1fr)',
+                  gridTemplateColumns: 'clamp(104px, 30%, 170px) minmax(0, 1fr)',
                   borderBottom: '1px solid #0D1116',
                 }}
               >
@@ -165,7 +165,7 @@ export function WhatYouNeed() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '170px minmax(0, 1fr)',
+                  gridTemplateColumns: 'clamp(104px, 30%, 170px) minmax(0, 1fr)',
                   borderBottom: '1px solid #0D1116',
                 }}
               >
@@ -187,7 +187,7 @@ export function WhatYouNeed() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '170px minmax(0, 1fr)',
+                  gridTemplateColumns: 'clamp(104px, 30%, 170px) minmax(0, 1fr)',
                   borderBottom: '1px solid #0D1116',
                 }}
               >
@@ -263,7 +263,7 @@ export function WhatYouNeed() {
                   <span>Using another material? Add its data and MoldAid Studio uses it for the flow check.</span>
                 </div>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '170px minmax(0, 1fr)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'clamp(104px, 30%, 170px) minmax(0, 1fr)' }}>
                 <div
                   style={{
                     fontFamily: "'IBM Plex Mono', monospace",

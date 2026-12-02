@@ -41,7 +41,7 @@ export function ContactPage() {
                   margin: '0',
                   fontFamily: "'Barlow Condensed', sans-serif",
                   fontWeight: '700',
-                  fontSize: 'clamp(44px, 7vw, 100px)',
+                  fontSize: 'clamp(40px, 7vw, 100px)',
                   lineHeight: '0.84',
                   letterSpacing: '-0.015em',
                   color: '#0D1116',
@@ -49,7 +49,7 @@ export function ContactPage() {
               >
                 Get in <span style={{ color: '#94592A' }}>touch</span>.
               </h1>
-              <p style={{ margin: '0', fontSize: '20px', color: '#2A313C', maxWidth: '500px' }}>
+              <p style={{ margin: '0', fontSize: 'clamp(18px, 1.6vw, 20px)', color: '#2A313C', maxWidth: '500px' }}>
                 Questions about MoldAid Studio, the beta or working with us? Send a message and the team will get back to you.
               </p>
               <div

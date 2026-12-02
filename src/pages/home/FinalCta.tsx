@@ -33,7 +33,7 @@ export function FinalCta() {
                 margin: '0',
                 fontFamily: "'Barlow Condensed', sans-serif",
                 fontWeight: '700',
-                fontSize: 'clamp(36px, 4.4vw, 56px)',
+                fontSize: 'clamp(32px, 4.4vw, 56px)',
                 lineHeight: '1',
               }}
             >

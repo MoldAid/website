@@ -86,7 +86,7 @@ export function WelcomeStep() {
     return (
       <OnboardingLayout title="Payment not completed" step={4}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '640px' }}>
-          <h1 className="ob-h1" style={{ fontSize: 'clamp(44px, 5vw, 72px)' }}>
+          <h1 className="ob-h1" style={{ fontSize: 'clamp(38px, 5vw, 72px)' }}>
             The payment did not go through.
           </h1>
           <p className="ob-lead">Nothing was charged. You can try again, or pick another payment method.</p>
@@ -135,7 +135,7 @@ export function WelcomeStep() {
           </span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div className="ob-eyebrow">Welcome to MoldAid Studio</div>
-            <h1 className="ob-h1" style={{ fontSize: 'clamp(56px, 7vw, 100px)' }}>
+            <h1 className="ob-h1" style={{ fontSize: 'clamp(44px, 7vw, 100px)' }}>
               You're all <em>set</em>, {first}.
             </h1>
           </div>
