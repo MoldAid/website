@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 const heroImages = [
@@ -9,6 +9,15 @@ const heroImages = [
     alt: 'Blue 3D printed resin mold halves with clear and white parts',
   },
 ];
+
+/** Et ord i hovedlinjen; ordene hældes ind et ad gangen. */
+function Word({ i, children }: { i: number; children: ReactNode }) {
+  return (
+    <span className="mh-word" style={{ animationDelay: `${0.2 + i * 0.14}s` }}>
+      {children}
+    </span>
+  );
+}
 
 export function Hero() {
   const [hero] = useState(() => heroImages[Math.floor(Math.random() * heroImages.length)]);
@@ -68,6 +77,9 @@ export function Hero() {
               style={{ position: 'absolute', inset: '0', clipPath: 'polygon(0 0, 100% 0, 64% 100%, 36% 100%)' }}
             ></div>
           </div>
+          <div className="mh-gate mh-heat" aria-hidden="true">
+            <div className="mh-front"></div>
+          </div>
           <div
             style={{
               position: 'relative',
@@ -106,14 +118,26 @@ export function Hero() {
                 color: '#F4F1EA',
               }}
             >
-              Prototype molds
+              <Word i={0}>Prototype</Word> <Word i={1}>molds</Word>
               <br />
-              in <span style={{ color: '#C98548' }}>minutes</span>,<br />
-              not hours.
+              <Word i={2}>in</Word>{' '}
+              <Word i={3}>
+                <span style={{ color: '#C98548' }}>minutes</span>,
+              </Word>
+              <br />
+              <Word i={4}>not</Word> <Word i={5}>hours.</Word>
             </h1>
-            <p style={{ margin: '8px 0 0', maxWidth: '520px', fontSize: 'clamp(18px, 1.6vw, 20px)', lineHeight: '1.5', color: '#D5DAE2' }}>
-              Upload your part as a STEP file. MoldAid Studio turns it into a printable injection mold with split line, gate
-              and vents, ready for your own printer and molding machine.
+            <p
+              style={{
+                margin: '8px 0 0',
+                maxWidth: '520px',
+                fontSize: 'clamp(18px, 1.6vw, 20px)',
+                lineHeight: '1.5',
+                color: '#D5DAE2',
+              }}
+            >
+              Upload your part as a STEP file. MoldAid Studio turns it into a printable injection mold with split line,
+              gate and vents, ready for your own printer and molding machine.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center' }}>
               <Link
@@ -148,6 +172,7 @@ export function Hero() {
         {/* Title block, overlapping the photo */}
         <div style={{ position: 'relative', marginTop: '-72px', padding: '0 clamp(20px, 5vw, 80px)' }}>
           <div className="mh-gate mh-plug" aria-hidden="true"></div>
+          <div className="mh-gate mh-drop" aria-hidden="true"></div>
           <div
             className="mh-panel"
             style={{
@@ -203,7 +228,7 @@ export function Hero() {
                 PRICE
               </div>
               <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: '600', fontSize: '28px' }}>
-                From €149 per download
+                From €<span className="mh-count">149</span> per download
               </div>
             </div>
             <div style={{ padding: '20px 24px' }}>
