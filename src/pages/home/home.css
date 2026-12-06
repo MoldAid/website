@@ -60,3 +60,17 @@
 .fc-sample-img{height:220px;border:1px dashed #5A6270;border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5A6270}
 @media (max-width: 1000px){.fc-intro,.fc-grid{grid-template-columns:1fr}}
 @media (max-width: 600px){.fc-shows{grid-template-columns:1fr}.fc-shows li{padding:16px 18px}}
+
+/* Sektion 01: risikoen ved traditionelle prototypeforme (ejeren 06-12-2026). */
+.risk{border:1px solid #0D1116;border-top:4px solid #94592A;border-radius:8px;background:#FFFFFF;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.risk-head{padding:32px;border-right:1px solid #CFC8B8;display:flex;flex-direction:column;gap:14px}
+.risk-tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:#94592A}
+.risk-head h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(30px,3.4vw,44px);line-height:1}
+.risk-head p{margin:0;color:#3A424F}
+.risk-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.risk-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 14px;padding:20px 28px;border-bottom:1px solid #CFC8B8}
+.risk-list li:last-child{border-bottom:0}
+.risk-list .risk-mark{grid-row:1/span 2;width:22px;height:22px;border-radius:50%;border:1.5px solid #B3261E;color:#B3261E;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;margin-top:2px}
+.risk-list strong{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:24px;line-height:1.1}
+.risk-list span:last-child{color:#3A424F;font-size:15px}
+@media (max-width: 900px){.risk{grid-template-columns:1fr}.risk-head{border-right:0;border-bottom:1px solid #CFC8B8;padding:24px}.risk-list li{padding:18px 24px}}
