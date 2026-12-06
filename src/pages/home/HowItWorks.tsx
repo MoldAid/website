@@ -41,7 +41,7 @@ export function HowItWorks() {
               From STEP file to printable mold.
             </h2>
             <p style={{ margin: '0', fontSize: '19px', color: '#2A313C', maxWidth: '440px' }}>
-              Watch co-founder and CEO Lasse G Staal walk you through the platform, then follow the four steps below.
+              Watch co-founder and CEO Lasse G Staal walk you through MoldAid Studio, then follow the four steps below.
             </p>
           </div>
           <figure
