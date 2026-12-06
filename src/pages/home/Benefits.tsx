@@ -21,7 +21,7 @@ export function Benefits() {
                 lineHeight: '1',
               }}
             >
-              Minutes, not hours
+              Minutes, not months
             </h3>
             <p style={{ margin: '0', color: '#EAF0F6' }}>
               Design prototype molds in minutes, for in-house manufacturing or rapid sourcing.
