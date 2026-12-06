@@ -40,6 +40,7 @@ export const EXTRA_SEAT = 100;
 /**
  * Tillægget «Extra molds» (ejeren 06-12-2026): 10 forme med 40 % rabat, brugt når månedens forme er opbrugt.
  * Rabatten regnes af pay-per-use-prisen pr. form.
+ * Ubrugte forme overføres og udløber aldrig (ejeren 06-12-2026).
  */
 export const MOLD_PACK_SIZE = 10;
 export const MOLD_PACK_DISCOUNT = 0.4;

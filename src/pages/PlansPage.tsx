@@ -255,7 +255,7 @@ export function PlansPage() {
                 </span>
                 <p style={{ margin: 0, color: '#3A424F' }}>
                   Buy {MOLD_PACK_SIZE} molds at {Math.round(MOLD_PACK_DISCOUNT * 100)}% off the pay-per-use price. We
-                  use them only when your monthly molds run out.
+                  use them only when your monthly molds run out. Unused molds roll over and never expire.
                 </p>
               </div>
             </div>
