@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 const heroImages = [
@@ -13,6 +13,34 @@ const heroImages = [
 /** Kobberet når kilens spids efter 4,05 s (se .mh-pour i home.css). */
 const POUR_DONE_MS = 4050;
 
+/** Panelets fyldning (samme tal som .mh-panel i home.css): start efter .mh-go og varighed. */
+const FILL_DELAY_S = 0.25;
+const FILL_DUR_S = 1.6;
+
+/**
+ * Måler, hvor kilens spids rammer panelet (--gx), hvor langt fronten skal nå (--R),
+ * og hvornår fronten når hver celles tekst (--d). Easingen er easeOutCubic, som i CSS'en.
+ */
+function measureFill(stage: HTMLElement) {
+  const panel = stage.querySelector<HTMLElement>('.mh-panel');
+  if (!panel) return;
+  const p = panel.getBoundingClientRect();
+  const plug = stage.querySelector<HTMLElement>('.mh-plug')?.getBoundingClientRect();
+  // Uden kilen (mobil) fylder panelet fra midten af overkanten.
+  const gx = plug && plug.width > 0 ? plug.left + plug.width / 2 - p.left : p.width / 2;
+  const R = Math.hypot(Math.max(gx, p.width - gx), p.height) + 100;
+  panel.style.setProperty('--gx', `${gx}px`);
+  panel.style.setProperty('--R', `${R}px`);
+  for (const cell of Array.from(panel.children) as HTMLElement[]) {
+    const c = cell.getBoundingClientRect();
+    const d = Math.hypot(c.left - p.left + 24 - gx, 24);
+    // Teksten skifter, når det mørke kobber (90 px bag fronten) er nået hen over den.
+    const q = Math.min(1, (d + 110) / R);
+    const t = 1 - Math.cbrt(1 - q);
+    cell.style.setProperty('--d', `${(FILL_DELAY_S + FILL_DUR_S * t).toFixed(3)}s`);
+  }
+}
+
 /** Et ord i hovedlinjen; ordene hældes ind et ad gangen. */
 function Word({ i, children }: { i: number; children: ReactNode }) {
   return (
@@ -26,6 +54,16 @@ export function Hero() {
   const [hero] = useState(() => heroImages[Math.floor(Math.random() * heroImages.length)]);
   const stage = useRef<HTMLDivElement>(null);
   const [go, setGo] = useState(false);
+
+  // Mål før første tegning og igen, når bredden ændres.
+  useLayoutEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    measureFill(el);
+    const ro = new ResizeObserver(() => measureFill(el));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Dråben og panelet starter først, når panelet er i syne, og aldrig før kobberet har nået spidsen.
   useEffect(() => {
@@ -205,7 +243,7 @@ export function Hero() {
           style={{ position: 'relative', marginTop: '-72px', padding: '0 clamp(20px, 5vw, 80px)' }}
         >
           <div className="mh-gate mh-plug" aria-hidden="true"></div>
-          <div className="mh-gate mh-drop" aria-hidden="true"></div>
+          <div className="mh-gate mh-inflow" aria-hidden="true"></div>
           <div
             className="mh-panel"
             style={{
