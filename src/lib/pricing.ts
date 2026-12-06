@@ -152,7 +152,7 @@ export const INCLUDED: { title: string; text: string }[] = [
     text: 'Gate types and path, runner section, custom runner path, vents and vacuum',
   },
   { title: 'Pins', text: 'Metal pins, guide pins and ejector pins' },
-  { title: 'Flowcheck™ and analysis', text: 'Flow check, thermal behavior, advisor, measurements and roughness' },
+  { title: 'Flowcheck™ and analysis', text: 'Flowcheck™, thermal behavior, advisor, measurements and roughness' },
   {
     title: 'Materials, printers & machines',
     text: 'Own materials and datasheets, own printers, printer compensation and molding machines',

@@ -38,7 +38,8 @@ export function WhatYouNeed() {
                 Check your setup.
               </h2>
               <p style={{ margin: '0', fontSize: '19px', color: '#2A313C' }}>
-                MoldAid Studio works with the equipment engineering teams already have. Our export formats are universal.
+                MoldAid Studio works with the equipment engineering teams already have. Our export formats are
+                universal.
               </p>
               <div
                 style={{
@@ -63,8 +64,8 @@ export function WhatYouNeed() {
                 >
                   NOTE · USING YOUR OWN RESIN?
                 </strong>
-                Add its data and MoldAid Studio estimates cost and flow for it. Without your data, the flow check uses default
-                values and results are less accurate, and we can't estimate cost.
+                Add its data and MoldAid Studio estimates cost and flow for it. Without your data, the Flowcheck™ uses
+                default values and results are less accurate, and we can't estimate cost.
               </div>
             </div>
             <div
@@ -260,7 +261,7 @@ export function WhatYouNeed() {
                       </span>
                     </li>
                   </ul>
-                  <span>Using another material? Add its data and MoldAid Studio uses it for the flow check.</span>
+                  <span>Using another material? Add its data and MoldAid Studio uses it for the Flowcheck™.</span>
                 </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'clamp(104px, 30%, 170px) minmax(0, 1fr)' }}>

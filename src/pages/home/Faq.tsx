@@ -40,7 +40,9 @@ export function Faq() {
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', borderTop: '1px solid #0D1116' }}>
               <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
-                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>Can I use MoldAid Studio today?</summary>
+                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>
+                  Can I use MoldAid Studio today?
+                </summary>
                 <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
                   MoldAid Studio is in private beta. Public release is January 2027. Try our studio to get early access.
                 </p>
@@ -50,22 +52,26 @@ export function Faq() {
                   Do I need my own printer and molding machine?
                 </summary>
                 <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
-                  MoldAid Studio is built for teams that print and mold in-house. If you don't have the equipment, tell us when
-                  you sign up and we'll help.
+                  MoldAid Studio is built for teams that print and mold in-house. If you don't have the equipment, tell
+                  us when you sign up and we'll help.
                 </p>
               </details>
               <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
-                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>Which file formats do you accept?</summary>
+                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>
+                  Which file formats do you accept?
+                </summary>
                 <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
                   You upload a STEP file and download the mold as STEP and STL. Part size is limited only by your
                   printer.
                 </p>
               </details>
               <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
-                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>Can I use my own resin?</summary>
+                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>
+                  Can I use my own resin?
+                </summary>
                 <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
-                  Yes. Add your resin's data and MoldAid Studio uses it for the flow check and cost estimate. Two resins are
-                  built in if you don't have your own.
+                  Yes. Add your resin's data and MoldAid Studio uses it for the Flowcheck™ and cost estimate. Two resins
+                  are built in if you don't have your own.
                 </p>
               </details>
               <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
@@ -75,7 +81,9 @@ export function Faq() {
                 </p>
               </details>
               <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
-                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>What happens to my CAD files?</summary>
+                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>
+                  What happens to my CAD files?
+                </summary>
                 <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
                   They stay yours. We only access them, or use them for training or statistics, with your explicit
                   permission. See our <Link to="/privacy">privacy policy</Link>.

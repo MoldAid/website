@@ -206,7 +206,7 @@ export function WelcomeStep() {
           <NextCard
             num="03"
             title="Add your printer and resin"
-            text="MoldAid Studio compensates for your printer and uses your resin data in the flow check."
+            text="MoldAid Studio compensates for your printer and uses your resin data in the Flowcheck™."
             path="/equipment"
           />
         </div>
