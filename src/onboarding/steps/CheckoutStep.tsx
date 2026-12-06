@@ -3,7 +3,16 @@ import { Link, Navigate, useNavigate } from 'react-router';
 // «pure» henter først Stripes script, når loadStripe kaldes; ellers indlæses det på alle sider.
 import { loadStripe } from '@stripe/stripe-js/pure';
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from '@stripe/react-stripe-js';
-import { EXTRA_SEAT, eur, eurCents, getPlan, quote, VAT_RATE_DK } from '../../lib/pricing';
+import {
+  EXTRA_SEAT,
+  MOLD_PACK_PRICE,
+  MOLD_PACK_SIZE,
+  eur,
+  eurCents,
+  getPlan,
+  quote,
+  VAT_RATE_DK,
+} from '../../lib/pricing';
 import { OnboardingLayout } from '../OnboardingLayout';
 import { useOnboarding } from '../OnboardingContext';
 
@@ -33,7 +42,8 @@ export function CheckoutStep() {
   const navigate = useNavigate();
   const [error, setError] = useState('');
   const plan = getPlan(data.plan);
-  const q = quote(plan, data.billing, data.headcount);
+  // Formpakker hører kun til Advanced; et gammelt valg fra en anden plan tæller ikke.
+  const q = quote(plan, data.billing, data.headcount, plan.id === 'advanced' ? data.moldPacks : 0);
   const yearly = q.period === 'year';
   const setup = plan.id === 'payg';
 
@@ -46,6 +56,7 @@ export function CheckoutStep() {
         plan: data.plan,
         billing: data.billing,
         seats: data.headcount,
+        moldPacks: q.moldPacks,
         email: data.email,
         name: data.name,
         companyName: data.companyName,
@@ -58,7 +69,7 @@ export function CheckoutStep() {
       throw new Error(msg);
     }
     return body.clientSecret;
-  }, [data.plan, data.billing, data.headcount, data.email, data.name, data.companyName]);
+  }, [data.plan, data.billing, data.headcount, q.moldPacks, data.email, data.name, data.companyName]);
 
   const options = useMemo(() => ({ fetchClientSecret }), [fetchClientSecret]);
 
@@ -96,6 +107,7 @@ export function CheckoutStep() {
         </strong>
         <span style={{ color: '#C5CCD8' }}>
           {data.companyName} · {data.headcount} {data.headcount === 1 ? 'seat' : 'seats'}
+          {q.moldPacks > 0 && ` · ${q.moldPacks * MOLD_PACK_SIZE} extra molds`}
         </span>
       </div>
       {setup ? (
@@ -150,7 +162,14 @@ export function CheckoutStep() {
             />
           )}
           {q.discount > 0 && <Row label="Yearly discount" value={`−${eurCents(q.discount)}`} muted />}
-          <Row label="Subtotal" value={eurCents(q.subtotal)} />
+          <Row label={`Subtotal per ${q.period}`} value={eurCents(q.subtotal)} />
+          {q.moldPacks > 0 && (
+            <Row
+              label={`Extra molds, ${q.moldPacks} × ${MOLD_PACK_SIZE}, one-time ${eurCents(MOLD_PACK_PRICE)} / pack`}
+              value={eurCents(q.moldPacksAmount)}
+              muted
+            />
+          )}
           <Row label={`VAT (${vatPct}, Denmark)`} value={eurCents(q.vat)} muted />
           <div style={{ height: '1px', background: '#2A3345' }} />
           <Row label="Due today" value={eurCents(q.total)} strong />
@@ -158,11 +177,12 @@ export function CheckoutStep() {
       )}
       <p style={{ margin: 0, fontSize: '14px', color: '#A7B0BF' }}>
         {setup ? '' : `Renews ${q.period === 'year' ? 'yearly' : 'monthly'} on the same date. `}
+        {q.moldPacks > 0 ? 'Extra molds are charged once, roll over and never expire. ' : ''}
         The final VAT is calculated by Stripe from your billing address. EU business customers outside Denmark with a
         valid VAT number pay no Danish VAT (reverse charge).
       </p>
       <Link to="/onboarding/plan" style={{ color: '#C5CCD8', fontSize: '15px', fontWeight: 600 }}>
-        ← Change plan
+        ← Change plan or add-ons
       </Link>
     </aside>
   );

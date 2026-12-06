@@ -195,7 +195,7 @@ export function PlansPage() {
                 lineHeight: 0.95,
               }}
             >
-              This is what you get.
+              Included in the studio
             </h2>
             <ul className="included">
               {INCLUDED.map((f, i) => (

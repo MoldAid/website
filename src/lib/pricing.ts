@@ -47,6 +47,8 @@ export const MOLD_PACK_DISCOUNT = 0.4;
 export const MOLD_PRICE = 149;
 export const MOLD_PACK_LIST = MOLD_PACK_SIZE * MOLD_PRICE;
 export const MOLD_PACK_PRICE = Math.round(MOLD_PACK_LIST * (1 - MOLD_PACK_DISCOUNT));
+/** Flest pakker i én bestilling (samme loft i betalings-API'et). */
+export const MAX_MOLD_PACKS = 20;
 
 export const PLANS: Plan[] = [
   {
@@ -180,6 +182,10 @@ export type Quote = {
   /** Ekstra pladser i perioden (indgår i subtotal). */
   extraSeats: number;
   extraSeatsAmount: number;
+  /** Ekstra forme købes én gang og betales kun ved første betaling (ikke i subtotal). */
+  moldPacks: number;
+  moldPacksAmount: number;
+  /** Moms og total for det, der betales i dag: periodens pris plus formpakkerne. */
   vat: number;
   total: number;
   period: 'month' | 'year' | 'mold' | null;
@@ -188,8 +194,8 @@ export type Quote = {
 };
 
 /** Beløb til visning. Det endelige beløb og momsen beregnes af Stripe ved betaling. */
-export function quote(plan: Plan, billing: Billing, seats = 1): Quote {
-  const none = { discount: 0, extraSeats: 0, extraSeatsAmount: 0 };
+export function quote(plan: Plan, billing: Billing, seats = 1, moldPacks = 0): Quote {
+  const none = { discount: 0, extraSeats: 0, extraSeatsAmount: 0, moldPacks: 0, moldPacksAmount: 0 };
   if (plan.price === null || plan.price === 0) {
     return { ...none, subtotal: 0, list: 0, vat: 0, total: 0, period: null, perMonth: null };
   }
@@ -211,15 +217,20 @@ export function quote(plan: Plan, billing: Billing, seats = 1): Quote {
   const extraSeatsAmount = extraSeats * EXTRA_SEAT * months;
   const subtotal = base * months + extraSeatsAmount;
   const list = plan.price * months + extraSeatsAmount;
-  const vat = subtotal * VAT_RATE_DK;
+  const packs = Math.max(0, Math.min(MAX_MOLD_PACKS, Math.floor(moldPacks)));
+  const moldPacksAmount = packs * MOLD_PACK_PRICE;
+  const dueNow = subtotal + moldPacksAmount;
+  const vat = dueNow * VAT_RATE_DK;
   return {
     subtotal,
     list,
     discount: list - subtotal,
     extraSeats,
     extraSeatsAmount,
+    moldPacks: packs,
+    moldPacksAmount,
     vat,
-    total: subtotal + vat,
+    total: dueNow + vat,
     period: billing === 'yearly' ? 'year' : 'month',
     perMonth: subtotal / months,
   };

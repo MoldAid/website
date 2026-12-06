@@ -15,6 +15,8 @@ export type OnboardingData = {
   industry: string;
   plan: PlanId;
   billing: Billing;
+  /** Antal pakker med ekstra forme (à MOLD_PACK_SIZE) til Advanced, købt én gang. */
+  moldPacks: number;
   /** Planen blev valgt på Plans-siden; så foreslår vi ikke en anden ud fra antal brugere. */
   planChosen: boolean;
   /** Sat når betalingen er bekræftet (eller springes over for Trial). */
@@ -33,6 +35,7 @@ const EMPTY: OnboardingData = {
   industry: '',
   plan: 'advanced',
   billing: 'yearly',
+  moldPacks: 0,
   planChosen: false,
   completed: false,
 };

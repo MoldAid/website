@@ -2,12 +2,21 @@ import type { ServerResponse } from 'node:http';
 import type Stripe from 'stripe';
 import { json, priceId, stripe, type Req } from './_stripe.js';
 
-type Body = { plan?: string; billing?: string; seats?: number; email?: string; name?: string; companyName?: string };
+type Body = {
+  plan?: string;
+  billing?: string;
+  seats?: number;
+  moldPacks?: number;
+  email?: string;
+  name?: string;
+  companyName?: string;
+};
 
 /**
  * POST /api/checkout-session
  * Starter Stripe Embedded Checkout for den valgte plan og returnerer client_secret.
  * Advanced: abonnement (månedlig eller årlig pris) med én plads inkluderet og ekstra pladser som egen linje.
+ * Ekstra forme: engangspris pr. pakke på første faktura (STRIPE_PRICE_MOLDS_ONCE), kun Advanced.
  * Pay-per-use: kortet gemmes, intet trækkes.
  */
 export default async function handler(req: Req, res: ServerResponse) {
@@ -22,6 +31,8 @@ export default async function handler(req: Req, res: ServerResponse) {
   const plan = body.plan ?? '';
   const billing = body.billing === 'monthly' ? 'monthly' : 'yearly';
   const seats = Math.max(1, Math.min(999, Math.floor(Number(body.seats) || 1)));
+  // Samme loft som MAX_MOLD_PACKS i src/lib/pricing.ts.
+  const moldPacks = Math.max(0, Math.min(20, Math.floor(Number(body.moldPacks) || 0)));
   const email = (body.email ?? '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(res, 400, { error: 'A valid email is required.' });
 
@@ -43,7 +54,7 @@ export default async function handler(req: Req, res: ServerResponse) {
       billing_address_collection: 'required',
       customer_update: { address: 'auto', name: 'auto' },
       tax_id_collection: { enabled: true },
-      metadata: { plan, billing, seats: String(seats) },
+      metadata: { plan, billing, seats: String(seats), mold_packs: String(moldPacks) },
     } satisfies Partial<Stripe.Checkout.SessionCreateParams>;
 
     let params: Stripe.Checkout.SessionCreateParams;
@@ -55,6 +66,12 @@ export default async function handler(req: Req, res: ServerResponse) {
       // Én plads følger med planen; resten er tillægget «Extra seat», som kunden kan ændre i portalen.
       const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [{ price, quantity: 1 }];
       if (seats > 1 && seatPrice) lineItems.push({ price: seatPrice, quantity: seats - 1 });
+      // Ekstra forme er en engangspris: Stripe lægger den på første faktura og gentager den ikke.
+      if (moldPacks > 0) {
+        const packPrice = priceId('molds', 'once');
+        if (!packPrice) return json(res, 503, { error: 'No Stripe price is configured for extra molds.' });
+        lineItems.push({ price: packPrice, quantity: moldPacks });
+      }
       params = {
         ...common,
         mode: 'subscription',

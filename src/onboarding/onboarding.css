@@ -77,9 +77,21 @@
 .ob-feat li.off{color:#8B919B}.ob-feat li.off::before{content:"–";color:#8B919B}
 .ob-bar{position:sticky;bottom:0;background:#0D1116;color:#F4F1EA;padding:18px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
+/* Tillæg på plantrinnet: pladser og ekstra forme. */
+.ob-addons{border:1px solid #0D1116;border-radius:8px;background:#FFFFFF}
+.ob-addons-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 28px;border-bottom:1px solid #0D1116;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:#94592A}
+.ob-addons-head span:last-child{color:#5A6270;letter-spacing:0;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:14px}
+.ob-addon{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(200px,auto);gap:16px 32px;align-items:center;padding:22px 28px}
+.ob-addon + .ob-addon{border-top:1px solid #CFC8B8}
+.ob-addon-text{display:flex;flex-direction:column;gap:4px}
+.ob-addon-text .ob-hint{font-size:14px;max-width:560px}
+.ob-addon-sum{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:24px;text-align:right}
+.ob-stepper button:disabled{color:#B5B9BF;cursor:not-allowed}
+@media (max-width: 800px){.ob-addon{grid-template-columns:1fr;padding:20px}.ob-addon-sum{text-align:left}}
 @media (max-width: 1000px){.ob-plans{grid-template-columns:1fr}}
 @media (max-width: 900px){
-  .ob-two,.ob-two.wide-right{grid-template-columns:1fr;gap:40px}
+  /* !important: plan- og betalingstrinnet sætter kolonnerne inline. */
+  .ob-two,.ob-two.wide-right{grid-template-columns:1fr!important;gap:40px!important}
   .ob-top{grid-template-columns:auto 1fr}
   .ob-top .ob-steps{grid-column:1/-1;grid-row:2;justify-content:center}
   .ob-steps .ob-line{width:16px}

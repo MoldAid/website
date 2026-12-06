@@ -2,6 +2,10 @@ import { Link, Navigate, useNavigate } from 'react-router';
 import { BillingToggle } from '../../components/BillingToggle';
 import {
   EXTRA_SEAT,
+  MAX_MOLD_PACKS,
+  MOLD_PACK_DISCOUNT,
+  MOLD_PACK_PRICE,
+  MOLD_PACK_SIZE,
   PLANS,
   eur,
   getPlan,
@@ -52,6 +56,110 @@ function Price({ plan, yearly }: { plan: Plan; yearly: boolean }) {
   );
 }
 
+/** Plus/minus-felt som på virksomhedstrinnet. */
+function Stepper({
+  id,
+  value,
+  min,
+  max,
+  onChange,
+  less,
+  more,
+}: {
+  id: string;
+  value: number;
+  min: number;
+  max: number;
+  onChange: (n: number) => void;
+  less: string;
+  more: string;
+}) {
+  const set = (n: number) => onChange(Math.max(min, Math.min(max, Math.floor(n) || min)));
+  return (
+    <div className="ob-stepper">
+      <button type="button" aria-label={less} onClick={() => set(value - 1)} disabled={value <= min}>
+        −
+      </button>
+      <input id={id} type="number" min={min} max={max} value={value} onChange={(e) => set(Number(e.target.value))} />
+      <button type="button" aria-label={more} onClick={() => set(value + 1)} disabled={value >= max}>
+        +
+      </button>
+    </div>
+  );
+}
+
+/** Tillæg til Advanced: flere pladser og pakker med ekstra forme. */
+function AddOns({
+  seats,
+  packs,
+  yearly,
+  onSeats,
+  onPacks,
+}: {
+  seats: number;
+  packs: number;
+  yearly: boolean;
+  onSeats: (n: number) => void;
+  onPacks: (n: number) => void;
+}) {
+  const extra = Math.max(0, seats - 1);
+  const period = yearly ? 'year' : 'month';
+  return (
+    <section className="ob-addons" aria-labelledby="addons-h">
+      <div className="ob-addons-head">
+        <span id="addons-h">ADD-ONS · ADVANCED</span>
+        <span>Optional. You can change both later.</span>
+      </div>
+      <div className="ob-addon">
+        <div className="ob-addon-text">
+          <label htmlFor="ad-seats" className="ob-label">
+            Seats
+          </label>
+          <span className="ob-hint">
+            1 seat included. Each extra seat is {eur(EXTRA_SEAT)} / month
+            {yearly ? `, billed yearly (${eur(EXTRA_SEAT * 12)} a year)` : ''}.
+          </span>
+        </div>
+        <Stepper
+          id="ad-seats"
+          value={seats}
+          min={1}
+          max={999}
+          onChange={onSeats}
+          less="Fewer seats"
+          more="More seats"
+        />
+        <strong className="ob-addon-sum" aria-live="polite">
+          {extra > 0 ? `${extra} extra · ${eur(extra * EXTRA_SEAT * (yearly ? 12 : 1))} / ${period}` : 'Included'}
+        </strong>
+      </div>
+      <div className="ob-addon">
+        <div className="ob-addon-text">
+          <label htmlFor="ad-molds" className="ob-label">
+            Extra molds <small>(packs of {MOLD_PACK_SIZE})</small>
+          </label>
+          <span className="ob-hint">
+            {eur(MOLD_PACK_PRICE)} per pack, {Math.round(MOLD_PACK_DISCOUNT * 100)}% off. Paid once, used when your 5
+            monthly molds run out. They roll over and never expire.
+          </span>
+        </div>
+        <Stepper
+          id="ad-molds"
+          value={packs}
+          min={0}
+          max={MAX_MOLD_PACKS}
+          onChange={onPacks}
+          less="Fewer mold packs"
+          more="More mold packs"
+        />
+        <strong className="ob-addon-sum" aria-live="polite">
+          {packs > 0 ? `${packs * MOLD_PACK_SIZE} molds · ${eur(packs * MOLD_PACK_PRICE)} once` : 'None'}
+        </strong>
+      </div>
+    </section>
+  );
+}
+
 export function PlanStep() {
   const { data, update } = useOnboarding();
   const navigate = useNavigate();
@@ -59,9 +167,10 @@ export function PlanStep() {
 
   const yearly = data.billing === 'yearly';
   const selected = getPlan(data.plan);
-  const q = quote(selected, data.billing, data.headcount);
+  const q = quote(selected, data.billing, data.headcount, data.moldPacks);
   const seatText =
     q.extraSeats > 0 ? `${data.headcount} seats (${q.extraSeats} extra at ${eur(EXTRA_SEAT)} / month)` : '1 seat';
+  const molds = q.moldPacks > 0 ? ` · ${q.moldPacks * MOLD_PACK_SIZE} extra molds ${eur(q.moldPacksAmount)} once` : '';
   const suggested = suggestedPlan(data.headcount);
   const choosable = PLANS.filter((p) => p.id !== 'enterprise');
 
@@ -93,11 +202,11 @@ export function PlanStep() {
         : yearly
           ? {
               head: `${selected.name} · ${eur(q.subtotal)} / year`,
-              sub: `${seatText} · excl. VAT · billed yearly · you save ${eur(q.discount)}`,
+              sub: `${seatText}${molds} · excl. VAT · billed yearly · you save ${eur(q.discount)}`,
             }
           : {
               head: `${selected.name} · ${eur(q.subtotal)} / month`,
-              sub: `${seatText} · excl. VAT · billed monthly · cancel any time`,
+              sub: `${seatText}${molds} · excl. VAT · billed monthly · cancel any time`,
             };
 
   const footer = (
@@ -197,6 +306,16 @@ export function PlanStep() {
             </label>
           ))}
         </div>
+
+        {selected.id === 'advanced' && (
+          <AddOns
+            seats={data.headcount}
+            packs={data.moldPacks}
+            yearly={yearly}
+            onSeats={(headcount) => update({ headcount })}
+            onPacks={(moldPacks) => update({ moldPacks })}
+          />
+        )}
 
         <div
           style={{
