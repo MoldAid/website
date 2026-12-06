@@ -430,7 +430,7 @@ export function HowItWorks() {
                       lineHeight: '1.05',
                     }}
                   >
-                    Check and estimate
+                    Flowcheck™ and estimate cost
                   </h3>
                   <p style={{ margin: '0', color: '#3A424F' }}>
                     See whether the part can be molded and fits your printer, and get an instant estimate of what the
