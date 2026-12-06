@@ -85,6 +85,9 @@ export function Hero() {
                 'linear-gradient(90deg, rgba(11, 15, 24, 0.94) 0%, rgba(11, 15, 24, 0.82) 34%, rgba(11, 15, 24, 0.28) 62%, rgba(11, 15, 24, 0) 82%)',
             }}
           ></div>
+          <div className="mh-gate mh-edge" aria-hidden="true">
+            <div className="mh-edge-fill"></div>
+          </div>
           <div
             className="mh-gate"
             aria-hidden="true"

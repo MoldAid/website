@@ -14,6 +14,10 @@
 /* Kobberet i kilen: en varm hale efter fronten, der køler af, når hældningen er færdig. */
 @keyframes mh-inject{0%{background-size:100% 0%;animation-timing-function:cubic-bezier(0.45,0,0.55,1)}74%{background-size:100% calc(100% + 24px);animation-timing-function:ease-out}100%{background-size:100% calc(100% + 170px)}}
 .mh-pour{background:#F2EADC linear-gradient(to bottom,#94592A 0,#94592A calc(100% - 160px),#C98548 calc(100% - 64px),#E8B072 calc(100% - 14px),#F6CF95 100%) top/100% 0% no-repeat;animation:mh-inject 4.6s linear 0.8s both}
+/* Svag glød langs kilens kanter: et kobberlag bag kilen med drop-shadow, så kun det fyldte stykke gløder. Køler ned til en svag rest. */
+.mh-edge{position:absolute;z-index:1;top:0;left:66%;width:84px;height:calc(100% - 71px);pointer-events:none;filter:drop-shadow(0 0 3px rgba(255,185,105,.95)) drop-shadow(0 0 10px rgba(240,150,70,.65)) drop-shadow(0 0 22px rgba(232,140,60,.35));animation:mh-edge-cool 2.4s ease-out 4.2s both}
+.mh-edge-fill{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,64% 100%,36% 100%);background:linear-gradient(#94592A,#94592A) top/100% 0% no-repeat;animation:mh-inject 4.6s linear 0.8s both}
+@keyframes mh-edge-cool{to{opacity:.45}}
 /* Glød ved fronten: følger kilens bredde ned og flimrer som smeltet metal. */
 .mh-heat{position:absolute;z-index:2;top:0;left:66%;width:84px;height:calc(100% - 71px);pointer-events:none}
 .mh-front{position:absolute;left:-46px;right:-46px;height:100px;margin-top:-56px;mix-blend-mode:screen;animation:mh-front 3.4s cubic-bezier(0.45,0,0.55,1) 0.8s both,mh-front-fade 3.7s linear 0.8s both}
@@ -43,5 +47,5 @@
 /* Stikket i samlingen: bliver glødende, når kobberet når spidsen, og køler sammen med kilen. */
 .mh-plug{position:absolute;z-index:3;top:-1px;left:calc(66% + 29px);width:26px;height:5px;background:#F2EADC;animation:mh-plug 1.2s ease-out 4.2s both}
 @keyframes mh-plug{from{background:#F6CF95}to{background:#94592A}}
-@media (prefers-reduced-motion: reduce){.mh-plug{animation:none;background:#94592A}.mh-pour{animation:none;background-size:100% calc(100% + 170px)}.mh-panel{animation:none;background-size:100% calc(100% + 60px)}.mh-panel *,.mh-panel>div>*{animation:none;color:#FFFFFF!important}.mh-heat,.mh-drop{display:none}.mh-word{animation:none}.mh-count{animation:none;-webkit-text-fill-color:currentColor}.mh-count::after{display:none}}
+@media (prefers-reduced-motion: reduce){.mh-plug{animation:none;background:#94592A}.mh-pour{animation:none;background-size:100% calc(100% + 170px)}.mh-panel{animation:none;background-size:100% calc(100% + 60px)}.mh-panel *,.mh-panel>div>*{animation:none;color:#FFFFFF!important}.mh-heat,.mh-drop{display:none}.mh-edge{animation:none;opacity:.45}.mh-edge-fill{animation:none;background-size:100% 100%}.mh-word{animation:none}.mh-count{animation:none;-webkit-text-fill-color:currentColor}.mh-count::after{display:none}}
 @media (max-width: 900px){.mh-gate{display:none}.mh-scrim{background:rgba(11,15,24,0.82)!important}}
