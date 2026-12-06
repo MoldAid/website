@@ -16,7 +16,7 @@ export function Resources() {
               color: '#5A6270',
             }}
           >
-            <span>07 · RESOURCES</span>
+            <span>07 · FLOWCHECK™</span>
           </div>
           <h2
             style={{
