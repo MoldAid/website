@@ -1,6 +1,16 @@
 import { Link, Navigate, useNavigate } from 'react-router';
 import { BillingToggle } from '../../components/BillingToggle';
-import { EXTRA_SEAT, PLANS, eur, getPlan, quote, yearlyMonthly, type Plan, type PlanId } from '../../lib/pricing';
+import {
+  EXTRA_SEAT,
+  PLANS,
+  eur,
+  getPlan,
+  quote,
+  yearlyMonthly,
+  YEARLY_DISCOUNT_LABEL,
+  type Plan,
+  type PlanId,
+} from '../../lib/pricing';
 import { OnboardingLayout } from '../OnboardingLayout';
 import { suggestedPlan, useOnboarding } from '../OnboardingContext';
 
@@ -18,7 +28,7 @@ function Price({ plan, yearly }: { plan: Plan; yearly: boolean }) {
         </div>
         <div style={small}>
           <s>{eur(plan.price)}</s> · {eur(yearlyMonthly(plan.price) * 12)} billed yearly ·{' '}
-          <span style={{ color: '#2F7A45', fontWeight: 600 }}>−25%</span>
+          <span style={{ color: '#2F7A45', fontWeight: 600 }}>{YEARLY_DISCOUNT_LABEL}</span>
         </div>
       </div>
     );
@@ -51,9 +61,7 @@ export function PlanStep() {
   const selected = getPlan(data.plan);
   const q = quote(selected, data.billing, data.headcount);
   const seatText =
-    q.extraSeats > 0
-      ? `${data.headcount} seats (${q.extraSeats} extra at ${eur(EXTRA_SEAT)} / month)`
-      : '1 seat';
+    q.extraSeats > 0 ? `${data.headcount} seats (${q.extraSeats} extra at ${eur(EXTRA_SEAT)} / month)` : '1 seat';
   const suggested = suggestedPlan(data.headcount);
   const choosable = PLANS.filter((p) => p.id !== 'enterprise');
 

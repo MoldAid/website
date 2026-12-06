@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { eur, yearlyMonthly, type Billing, type Plan } from '../lib/pricing';
+import { eur, yearlyMonthly, YEARLY_DISCOUNT_LABEL, type Billing, type Plan } from '../lib/pricing';
 
 const tagStyle = {
   fontFamily: "'IBM Plex Mono',monospace",
@@ -71,7 +71,7 @@ export function PlanHead({
           <span style={unitStyle}>per seat / month, billed yearly</span>
           <span style={{ fontSize: '13px', color: '#5A6270' }}>
             <s>{eur(plan.price!)}</s> · {eur(yearlyMonthly(plan.price!) * 12)} a year ·{' '}
-            <span style={{ color: '#2F7A45', fontWeight: 600 }}>−25%</span>
+            <span style={{ color: '#2F7A45', fontWeight: 600 }}>{YEARLY_DISCOUNT_LABEL}</span>
           </span>
         </>
       ) : (

@@ -30,10 +30,22 @@ export type Plan = {
 /** Arbejdsnavn på appen. Skift her, når det endelige navn er besluttet. */
 export const APP_NAME = 'MoldAid Studio';
 
-export const YEARLY_DISCOUNT = 0.25;
+/** Årsrabat på Advanced (ejeren 06-12-2026: 10 %, før 25 %). */
+export const YEARLY_DISCOUNT = 0.1;
+export const YEARLY_DISCOUNT_LABEL = `−${Math.round(YEARLY_DISCOUNT * 100)}%`;
 export const VAT_RATE_DK = 0.25;
 /** Ekstra plads på Advanced, pr. måned. Ingen årsrabat (ejeren angav kun €100). */
 export const EXTRA_SEAT = 100;
+
+/**
+ * Tillægget «Extra molds» (ejeren 06-12-2026): 10 forme med 40 % rabat, brugt når månedens forme er opbrugt.
+ * Rabatten regnes af pay-per-use-prisen pr. form.
+ */
+export const MOLD_PACK_SIZE = 10;
+export const MOLD_PACK_DISCOUNT = 0.4;
+export const MOLD_PRICE = 149;
+export const MOLD_PACK_LIST = MOLD_PACK_SIZE * MOLD_PRICE;
+export const MOLD_PACK_PRICE = Math.round(MOLD_PACK_LIST * (1 - MOLD_PACK_DISCOUNT));
 
 export const PLANS: Plan[] = [
   {
@@ -56,7 +68,7 @@ export const PLANS: Plan[] = [
     id: 'payg',
     tag: 'PAY-PER-USE',
     name: 'Pay-per-use',
-    price: 149,
+    price: MOLD_PRICE,
     unit: 'per mold',
     blurb: 'For the occasional mold. Pay only when you download.',
     highlights: ['1 mold per purchase', 'Every MoldAid Studio tool', 'Download link valid 48 hours'],
@@ -153,7 +165,7 @@ export function isPlanId(value: unknown): value is PlanId {
   return typeof value === 'string' && PLANS.some((p) => p.id === value);
 }
 
-/** Årspris pr. måned: 25 % rabat, rundet NED til hele euro (ejeren 25-11-2026). */
+/** Årspris pr. måned: YEARLY_DISCOUNT i rabat, rundet NED til hele euro (ejeren 25-11-2026). */
 export function yearlyMonthly(monthly: number): number {
   return Math.floor(monthly * (1 - YEARLY_DISCOUNT));
 }

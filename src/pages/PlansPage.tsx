@@ -4,7 +4,19 @@ import { PageShell } from '../components/PageShell';
 import { SubpageHeader } from '../components/SubpageHeader';
 import { SiteFooter } from '../components/SiteFooter';
 import { BillingToggle } from '../components/BillingToggle';
-import { EXTRA_SEAT, INCLUDED, PLANS, STORAGE_NOTES, eur, type Billing, type Plan } from '../lib/pricing';
+import {
+  EXTRA_SEAT,
+  INCLUDED,
+  MOLD_PACK_DISCOUNT,
+  MOLD_PACK_LIST,
+  MOLD_PACK_PRICE,
+  MOLD_PACK_SIZE,
+  PLANS,
+  STORAGE_NOTES,
+  eur,
+  type Billing,
+  type Plan,
+} from '../lib/pricing';
 import { OrderButton, PlanHead } from './PlanHead';
 import './plans.css';
 
@@ -69,8 +81,8 @@ export function PlansPage() {
             </div>
             <div style={{ borderLeft: '1px solid #0D1116', paddingLeft: '24px', color: '#3A424F' }}>
               <p style={{ margin: '0 0 12px' }}>
-                Every plan includes the full MoldAid Studio toolset. The plans differ only in how many molds you make, how long
-                we keep your files and how many people use it.
+                Every plan includes the full MoldAid Studio toolset. The plans differ only in how many molds you make,
+                how long we keep your files and how many people use it.
               </p>
               <p style={{ margin: '0', fontSize: '15px' }}>
                 Prices are in euro (<b>€</b>), excluding VAT. Yearly prices are rounded down to whole euros.
@@ -227,6 +239,23 @@ export function PlansPage() {
                 <p style={{ margin: 0, color: '#3A424F' }}>
                   Advanced includes one seat. Add a seat for each extra person who designs molds. Their own login, your
                   company's workspace and limits.
+                </p>
+              </div>
+              <div className="addon">
+                <div style={tag}>EXTRA MOLDS · ADVANCED</div>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
+                  <strong style={{ fontFamily: barlow, fontSize: '44px', lineHeight: 1 }}>
+                    {eur(MOLD_PACK_PRICE)}
+                  </strong>
+                  <span style={{ fontSize: '15px', color: '#5A6270' }}>for {MOLD_PACK_SIZE} molds</span>
+                </div>
+                <span style={{ fontSize: '13px', color: '#5A6270', marginTop: '-4px' }}>
+                  <s>{eur(MOLD_PACK_LIST)}</s> ·{' '}
+                  <span style={{ color: '#2F7A45', fontWeight: 600 }}>−{Math.round(MOLD_PACK_DISCOUNT * 100)}%</span>
+                </span>
+                <p style={{ margin: 0, color: '#3A424F' }}>
+                  Buy {MOLD_PACK_SIZE} molds at {Math.round(MOLD_PACK_DISCOUNT * 100)}% off the pay-per-use price. We
+                  use them only when your monthly molds run out.
                 </p>
               </div>
             </div>
