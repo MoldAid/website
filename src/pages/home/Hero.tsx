@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 const heroImages = [
@@ -9,6 +9,9 @@ const heroImages = [
     alt: 'Blue 3D printed resin mold halves with clear and white parts',
   },
 ];
+
+/** Kobberet når kilens spids efter 4,05 s (se .mh-pour i home.css). */
+const POUR_DONE_MS = 4050;
 
 /** Et ord i hovedlinjen; ordene hældes ind et ad gangen. */
 function Word({ i, children }: { i: number; children: ReactNode }) {
@@ -21,6 +24,29 @@ function Word({ i, children }: { i: number; children: ReactNode }) {
 
 export function Hero() {
   const [hero] = useState(() => heroImages[Math.floor(Math.random() * heroImages.length)]);
+  const stage = useRef<HTMLDivElement>(null);
+  const [go, setGo] = useState(false);
+
+  // Dråben og panelet starter først, når panelet er i syne, og aldrig før kobberet har nået spidsen.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const start = performance.now();
+    let timer = 0;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        timer = window.setTimeout(() => setGo(true), Math.max(0, POUR_DONE_MS - (performance.now() - start)));
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   return (
     <>
@@ -170,7 +196,11 @@ export function Hero() {
           </div>
         </div>
         {/* Title block, overlapping the photo */}
-        <div style={{ position: 'relative', marginTop: '-72px', padding: '0 clamp(20px, 5vw, 80px)' }}>
+        <div
+          ref={stage}
+          className={go ? 'mh-stage mh-go' : 'mh-stage'}
+          style={{ position: 'relative', marginTop: '-72px', padding: '0 clamp(20px, 5vw, 80px)' }}
+        >
           <div className="mh-gate mh-plug" aria-hidden="true"></div>
           <div className="mh-gate mh-drop" aria-hidden="true"></div>
           <div

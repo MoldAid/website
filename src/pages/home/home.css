@@ -22,21 +22,23 @@
 @keyframes mh-front-fade{0%{opacity:0}8%{opacity:1}88%{opacity:1}100%{opacity:0}}
 @keyframes mh-flicker{from{opacity:.75;transform:scale(.94,1)}to{opacity:1;transform:scale(1.04,1.08)}}
 /* Dråben ved spidsen: svulmer op, hænger et øjeblik og falder ned i panelet, der så fyldes. */
-.mh-drop{position:absolute;z-index:4;top:-10px;left:calc(66% + 34px);width:16px;height:19px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:radial-gradient(circle at 38% 34%,#FBE2B8 0,#E8B072 30%,#C98548 62%,#94592A 100%);box-shadow:0 0 14px rgba(240,160,80,.75);transform-origin:50% 0;pointer-events:none;animation:mh-drip .9s cubic-bezier(.4,0,.6,1) 4.05s both}
+.mh-drop{position:absolute;z-index:4;top:-10px;left:calc(66% + 34px);width:16px;height:19px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:radial-gradient(circle at 38% 34%,#FBE2B8 0,#E8B072 30%,#C98548 62%,#94592A 100%);box-shadow:0 0 14px rgba(240,160,80,.75);transform-origin:50% 0;pointer-events:none;animation:mh-drip .9s cubic-bezier(.4,0,.6,1) 0s both}
 @keyframes mh-drip{0%{transform:scale(0);opacity:0}35%{transform:scale(1,1.1);opacity:1}58%{transform:translateY(2px) scale(.94,1.28)}86%{transform:translateY(22px) scale(.8,1.1);opacity:1}100%{transform:translateY(30px) scale(.4);opacity:0}}
 /* Panelet fyldes fra toppen med samme varme kant, køler af og sætter sig med et lille ryk. */
+/* Panelet venter, til det er i syne OG kilen er fyldt (Hero.tsx sætter .mh-go). Forsinkelserne herunder regnes fra det øjeblik. */
+.mh-stage:not(.mh-go) :is(.mh-drop,.mh-panel,.mh-panel>div>*,.mh-count){animation-play-state:paused}
 @keyframes mh-panel-fill{from{background-size:100% 0%}to{background-size:100% calc(100% + 60px)}}
 @keyframes mh-settle{0%{transform:none}35%{transform:scaleY(1.03)}70%{transform:scaleY(.992)}100%{transform:none}}
-.mh-panel{background:#F2EADC linear-gradient(#94592A 0,#94592A calc(100% - 56px),#C98548 calc(100% - 22px),#E8B072 100%) top/100% 0% no-repeat padding-box;transform-origin:50% 0;animation:mh-panel-fill 1.5s cubic-bezier(0.3,0,0.3,1) 4.75s both,mh-settle .6s ease-out 6.05s both}
+.mh-panel{background:#F2EADC linear-gradient(#94592A 0,#94592A calc(100% - 56px),#C98548 calc(100% - 22px),#E8B072 100%) top/100% 0% no-repeat padding-box;transform-origin:50% 0;animation:mh-panel-fill 1.5s cubic-bezier(0.3,0,0.3,1) .7s both,mh-settle .6s ease-out 2s both}
 @keyframes mh-panel-text{0%{transform:none}40%{transform:translateY(-5px)}70%{transform:translateY(1px)}100%{color:#FFFFFF;transform:none}}
-.mh-panel>div>*{animation:mh-panel-text .7s ease 5.3s both}
-.mh-panel>div:nth-child(2)>*{animation-delay:5.42s}
-.mh-panel>div:nth-child(3)>*{animation-delay:5.54s}
-.mh-panel>div:nth-child(4)>*{animation-delay:5.66s}
+.mh-panel>div>*{animation:mh-panel-text .7s ease 1.25s both}
+.mh-panel>div:nth-child(2)>*{animation-delay:1.37s}
+.mh-panel>div:nth-child(3)>*{animation-delay:1.49s}
+.mh-panel>div:nth-child(4)>*{animation-delay:1.61s}
 /* Prisen tæller op. Det rigtige tal står i teksten (gennemsigtigt), så skærmlæsere og kopiering får «149». Før optællingen står 149, ikke €0. */
 @property --mh-n{syntax:'<integer>';inherits:false;initial-value:0}
 @keyframes mh-count{from{--mh-n:0}to{--mh-n:149}}
-.mh-count{--mh-n:149;position:relative;-webkit-text-fill-color:transparent;counter-reset:mh-n var(--mh-n);animation:mh-count 1.2s cubic-bezier(.2,.7,.2,1) 5s forwards}
+.mh-count{--mh-n:149;position:relative;-webkit-text-fill-color:transparent;counter-reset:mh-n var(--mh-n);animation:mh-count 1.2s cubic-bezier(.2,.7,.2,1) .95s forwards}
 .mh-count::after{content:counter(mh-n);position:absolute;left:0;top:0;-webkit-text-fill-color:currentColor}
 /* Stikket i samlingen: bliver glødende, når kobberet når spidsen, og køler sammen med kilen. */
 .mh-plug{position:absolute;z-index:3;top:-1px;left:calc(66% + 29px);width:26px;height:5px;background:#F2EADC;animation:mh-plug 1.2s ease-out 4.2s both}
