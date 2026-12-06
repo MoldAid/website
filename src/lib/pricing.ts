@@ -16,6 +16,8 @@ export type Plan = {
   /** Månedspris for én plads (abonnement), pris pr. form for pay-per-use. */
   price: number | null;
   unit: string;
+  /** Valgfri linje under enheden på planssiden. */
+  note?: string;
   blurb: string;
   /** Korte punkter på plankortene i bestillingsflowet. */
   highlights: string[];
@@ -57,6 +59,7 @@ export const PLANS: Plan[] = [
     name: 'Trial',
     price: 0,
     unit: '14 days',
+    note: 'You get to try our studio, with one Flowcheck™ and one mold design for download.',
     blurb: 'Try everything on one mold. No card needed.',
     highlights: ['1 mold', 'Every MoldAid Studio tool', 'Download link valid 48 hours'],
     limits: {
@@ -149,7 +152,7 @@ export const INCLUDED: { title: string; text: string }[] = [
     text: 'Gate types and path, runner section, custom runner path, vents and vacuum',
   },
   { title: 'Pins', text: 'Metal pins, guide pins and ejector pins' },
-  { title: 'Flow check & analysis', text: 'Flow check, thermal behavior, advisor, measurements and roughness' },
+  { title: 'Flowcheck™ and analysis', text: 'Flow check, thermal behavior, advisor, measurements and roughness' },
   {
     title: 'Materials, printers & machines',
     text: 'Own materials and datasheets, own printers, printer compensation and molding machines',

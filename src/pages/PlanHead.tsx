@@ -80,6 +80,7 @@ export function PlanHead({
             {plan.price === null ? 'Quote' : plan.price === 0 ? 'Free' : eur(plan.price)}
           </strong>
           <span style={unitStyle}>{plan.unit}</span>
+          {plan.note && <span style={{ fontSize: '13px', lineHeight: 1.45, color: '#3A424F' }}>{plan.note}</span>}
         </>
       )}
       {children}
