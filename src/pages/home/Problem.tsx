@@ -1,7 +1,7 @@
 export function Problem() {
   return (
     <>
-      <section style={{ padding: '104px clamp(20px, 5vw, 80px) 96px' }}>
+      <section id="problem" style={{ padding: '104px clamp(20px, 5vw, 80px) 96px' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '48px' }}>
           <div
             style={{

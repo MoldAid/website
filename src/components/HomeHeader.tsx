@@ -3,11 +3,11 @@ import { Link } from 'react-router';
 import './HomeHeader.css';
 
 // Menuen, i samme rækkefølge som sektionerne på forsiden. Ordene er valgt til ingeniører:
-// konkrete fagord frem for marketing-ord (25-11-2026).
+// konkrete fagord frem for marketing-ord (25-11-2026). Ejeren 06-12-2026: problem, løsning og use cases.
 const MENU: [string, string][] = [
-  ['#how', 'STEP to mold'],
-  ['#who', 'Applications'],
-  ['#need', 'Requirements'],
+  ['#problem', 'The Problem'],
+  ['#how', 'Our solution'],
+  ['#who', 'Use cases'],
   ['#pricing', 'Pricing'],
   ['#resources', 'Design rules'],
 ];

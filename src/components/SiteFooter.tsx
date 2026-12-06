@@ -7,9 +7,9 @@ const SITEMAP: { title: string; links: [string, string][] }[] = [
   {
     title: 'Product',
     links: [
-      ['/#how', 'STEP to mold'],
-      ['/#who', 'Applications'],
-      ['/#need', 'Requirements'],
+      ['/#problem', 'The Problem'],
+      ['/#how', 'Our solution'],
+      ['/#who', 'Use cases'],
       ['/#resources', 'Design rules'],
     ],
   },
