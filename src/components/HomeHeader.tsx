@@ -9,7 +9,7 @@ const MENU: [string, string][] = [
   ['#how', 'Our solution'],
   ['#who', 'Use cases'],
   ['#pricing', 'Pricing'],
-  ['#resources', 'Flowcheck™'],
+  ['#flowcheck', 'Flowcheck™'],
 ];
 
 const UserIcon = () => (

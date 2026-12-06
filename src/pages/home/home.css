@@ -49,3 +49,14 @@
 @keyframes mh-plug{from{background:#F6CF95}to{background:#94592A}}
 @media (prefers-reduced-motion: reduce){.mh-plug{animation:none;background:#94592A}.mh-pour{animation:none;background-size:100% calc(100% + 170px)}.mh-panel{animation:none;background-size:100% calc(100% + 60px)}.mh-panel *,.mh-panel>div>*{animation:none;color:#FFFFFF!important}.mh-heat,.mh-drop{display:none}.mh-edge{animation:none;opacity:.45}.mh-edge-fill{animation:none;background-size:100% 100%}.mh-word{animation:none}.mh-count{animation:none;-webkit-text-fill-color:currentColor}.mh-count::after{display:none}}
 @media (max-width: 900px){.mh-gate{display:none}.mh-scrim{background:rgba(11,15,24,0.82)!important}}
+
+/* Sektion 07, Flowcheck™: hvad den viser til venstre, prøven til højre. */
+.fc-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:24px 64px;align-items:end}
+.fc-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:24px;align-items:start}
+.fc-shows{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #0D1116;border-left:1px solid #0D1116}
+.fc-shows li{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-right:1px solid #0D1116;border-bottom:1px solid #0D1116;background:#FFFFFF}
+.fc-shows strong{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px;line-height:1.1}
+.fc-sample{border:1px solid #0D1116;border-radius:8px;background:#FFFFFF;padding:10px;display:flex;flex-direction:column;gap:10px}
+.fc-sample-img{height:220px;border:1px dashed #5A6270;border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5A6270}
+@media (max-width: 1000px){.fc-intro,.fc-grid{grid-template-columns:1fr}}
+@media (max-width: 600px){.fc-shows{grid-template-columns:1fr}.fc-shows li{padding:16px 18px}}

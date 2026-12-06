@@ -10,7 +10,7 @@ const SITEMAP: { title: string; links: [string, string][] }[] = [
       ['/#problem', 'The Problem'],
       ['/#how', 'Our solution'],
       ['/#who', 'Use cases'],
-      ['/#resources', 'Flowcheck™'],
+      ['/#flowcheck', 'Flowcheck™'],
     ],
   },
   {
