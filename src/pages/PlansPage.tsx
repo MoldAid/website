@@ -36,7 +36,7 @@ export function PlansPage() {
   return (
     <PageShell
       title="Plans & Pricing · MoldAid"
-      description="Compare MoldAid Studio plans and limits. Every plan includes the full mold toolset."
+      description="Compare MoldAid Studio plans and what each includes. Every plan includes the full mold toolset."
       className="page-plans"
     >
       <SubpageHeader />
@@ -100,7 +100,7 @@ export function PlansPage() {
               {PLANS.map((p, i) => (
                 <PlanHead key={p.id} plan={p} billing={billing} last={i === PLANS.length - 1} />
               ))}
-              <div className="plan-group">Limits</div>
+              <div className="plan-group">What each plan includes</div>
               {LIMITS.map((row) => [
                 <div key={row.key} className="plan-feature">
                   {row.label}
@@ -238,7 +238,7 @@ export function PlansPage() {
                 </div>
                 <p style={{ margin: 0, color: '#3A424F' }}>
                   Advanced includes one seat. Add a seat for each extra person who designs molds. Their own login, your
-                  company's workspace and limits.
+                  company's shared workspace and molds.
                 </p>
               </div>
               <div className="addon">

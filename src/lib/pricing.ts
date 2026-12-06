@@ -113,7 +113,7 @@ export const PLANS: Plan[] = [
     name: 'Enterprise',
     price: null,
     unit: 'priced per customer',
-    blurb: 'Custom limits, invoicing and onboarding.',
+    blurb: 'Custom volumes, invoicing and onboarding.',
     highlights: [],
     limits: {
       molds: 'By quote',

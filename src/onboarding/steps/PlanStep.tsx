@@ -342,7 +342,7 @@ export function PlanStep() {
               ENTERPRISE
             </span>
             <strong style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '30px', fontWeight: 600 }}>
-              Custom limits, invoicing and onboarding
+              Custom volumes, invoicing and onboarding
             </strong>
             <span style={{ color: '#3A424F', fontSize: '15px' }}>Priced per customer.</span>
           </div>
