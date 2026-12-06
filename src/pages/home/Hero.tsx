@@ -154,7 +154,7 @@ export function Hero() {
                 <span style={{ color: '#C98548' }}>minutes</span>,
               </Word>
               <br />
-              <Word i={4}>not</Word> <Word i={5}>hours.</Word>
+              <Word i={4}>not</Word> <Word i={5}>months.</Word>
             </h1>
             <p
               style={{
