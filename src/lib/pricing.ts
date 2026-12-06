@@ -61,7 +61,7 @@ export const PLANS: Plan[] = [
     unit: '14 days',
     note: 'You get to try our studio, with one Flowcheck™ and one mold design for download.',
     blurb: 'Try everything on one mold. No card needed.',
-    highlights: ['1 mold', 'Every MoldAid Studio tool', 'Download link valid 48 hours'],
+    highlights: ['1 mold', '1 Flowcheck™', 'Every MoldAid Studio tool', 'Download link valid 48 hours'],
     limits: {
       molds: '1',
       storage: 'Limited',
