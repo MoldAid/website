@@ -75,7 +75,7 @@ export function ContactPage() {
                   >
                     EMAIL
                   </span>
-                  <span>[contact email]</span>
+                  <span>info@moldaid.app</span>
                 </div>
                 <div
                   style={{
@@ -98,11 +98,11 @@ export function ContactPage() {
                     ADDRESS
                   </span>
                   <address style={{ fontStyle: 'normal' }}>
-                    [Company name]
+                    MoldAid ApS
                     <br />
-                    [Street and number]
+                    Hvedemarken 2
                     <br />
-                    [Postcode] [City], Denmark
+                    3650 Ølstykke, Denmark
                   </address>
                 </div>
                 <div
@@ -125,7 +125,7 @@ export function ContactPage() {
                   >
                     CVR
                   </span>
-                  <span>[number]</span>
+                  <span>DK47002826</span>
                 </div>
               </div>
               <figure

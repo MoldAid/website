@@ -70,11 +70,11 @@ export function FinalCta() {
               color: '#A7B0BF',
             }}
           >
-            [Company name]
+            
             <br />
-            [Street and number]
+            Hvedemarken 2
             <br />
-            [Postcode] [City]
+            3650 Ølstykke
             <br />
             Denmark
           </address>

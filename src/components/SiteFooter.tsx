@@ -66,7 +66,7 @@ export function SiteFooter() {
         </nav>
         <div className="site-footer-base">
           <img src="/assets/brand/moldaid-mark.svg" alt="" width="24" height="24" />
-          <span>MoldAid ApS · CVR DK12121212</span>
+          <span>MoldAid ApS · CVR DK47002826</span>
         </div>
       </div>
     </footer>
