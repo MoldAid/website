@@ -16,7 +16,7 @@ export function Team() {
               color: '#5A6270',
             }}
           >
-            <span>08 · TEAM</span>
+            <span>09 · TEAM</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <h2

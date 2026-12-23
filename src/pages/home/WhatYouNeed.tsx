@@ -278,7 +278,10 @@ export function WhatYouNeed() {
                 >
                   NO EQUIPMENT YET?
                 </div>
-                <div style={{ padding: '16px 18px' }}>Starter packages for printing and molding. [Coming soon]</div>
+                <div style={{ padding: '16px 18px' }}>
+                  Let a <a href="#factory">MoldAid Factory</a> partner print the mold and make the parts for you. Starter
+                  packages for printing and molding: [Coming soon]
+                </div>
               </div>
             </div>
           </div>

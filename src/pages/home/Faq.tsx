@@ -18,7 +18,7 @@ export function Faq() {
               color: '#5A6270',
             }}
           >
-            <span>09 · FAQ</span>
+            <span>10 · FAQ</span>
           </div>
           <div
             style={{
@@ -72,6 +72,15 @@ export function Faq() {
                 <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
                   Yes. Add your resin's data and MoldAid Studio uses it for the Flowcheck™ and cost estimate. Two resins
                   are built in if you don't have your own.
+                </p>
+              </details>
+              <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
+                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>
+                  I don't have a printer or molding machine. Can I still use MoldAid?
+                </summary>
+                <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
+                  Yes. With <a href="#factory">MoldAid Factory</a> (coming 2027) you design the mold in MoldAid Studio and
+                  a Manufacturing Partner prints it, fills it and ships the parts to you.
                 </p>
               </details>
               <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>

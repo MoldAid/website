@@ -8,6 +8,7 @@ import { HowItWorks } from './HowItWorks';
 import { Benefits } from './Benefits';
 import { UseCases } from './UseCases';
 import { WhatYouNeed } from './WhatYouNeed';
+import { Factory } from './Factory';
 import { Pricing } from './Pricing';
 import { YourData } from './YourData';
 import { Resources } from './Resources';
@@ -30,6 +31,7 @@ export function HomePage() {
       <Benefits />
       <UseCases />
       <WhatYouNeed />
+      <Factory />
       <Pricing />
       <YourData />
       <Resources />

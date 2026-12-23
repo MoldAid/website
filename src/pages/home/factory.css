@@ -1,0 +1,75 @@
+/* MoldAid Factory-sektionen på forsiden. */
+.fx{padding:104px clamp(20px,5vw,80px) 96px}
+.fx-wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+.fx-eyebrow{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:2px solid #0D1116;padding-top:12px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.12em;color:#5A6270}
+.fx-soon{background:#0D1116;color:#F4F1EA;padding:4px 10px;border-radius:4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+
+.fx-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.fx-copy{display:flex;flex-direction:column;gap:24px}
+.fx h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(34px,5.4vw,72px);line-height:.95}
+.fx h2 em{font-style:normal;color:#94592A}
+.fx-lead{margin:0;font-size:clamp(18px,1.6vw,20px);color:#2A313C;max-width:560px}
+.fx-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.fx-cta{display:inline-flex;align-items:center;justify-content:center;background:#B97335;color:#0B0F18;text-decoration:none;font-weight:600;padding:16px 28px;border-radius:8px}
+.fx-cta:hover{background:#94592A;color:#FFFFFF}
+.fx-cta.light{background:#F2EADC;color:#0D1116}.fx-cta.light:hover{background:#FFFFFF;color:#0D1116}
+.fx-cta-line{color:#0D1116;font-weight:600;padding:12px 2px;text-underline-offset:4px}
+
+/* Eksemplet på partnervalget: samme mørke app-look som skærmbillederne i How it works. */
+.fx-match{margin:0;border:1px solid #0D1116;border-radius:8px;overflow:hidden;background:#131722;color:#E8EBF0;font-size:14px;line-height:1.4;box-shadow:0 18px 40px rgba(11,15,24,.14)}
+.fx-match-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;background:#0B0F18;border-bottom:1px solid #232B3A;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#A7B0BF;letter-spacing:.06em}
+.fx-match-tag{border:1px solid #3A4558;border-radius:3px;padding:1px 6px;text-transform:uppercase;font-size:12px}
+.fx-match-part{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:space-between;gap:12px 20px;padding:14px 16px;border-bottom:1px solid #232B3A}
+.fx-k{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8B93A1}
+.fx-match .fx-k{margin-bottom:2px}
+.fx-partners{margin:0;padding:10px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.fx-partners>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 14px;border:1px solid #2A3345;border-radius:6px;background:#171C28}
+.fx-partners>li.best{border-color:#C98548;background:#1D1A17}
+.fx-partners>li.nofit{opacity:.55}
+.fx-p-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.fx-p-place{color:#A7B0BF;font-size:13px}
+.fx-p-best{background:#C98548;color:#0B0F18;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;padding:1px 7px;border-radius:3px}
+.fx-p-lead{grid-column:2;grid-row:1/span 2;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#D5DAE2;text-align:right}
+.nofit .fx-p-lead{color:#A7B0BF}
+.fx-fits{grid-column:1;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.fx-fits li{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 8px;border-radius:4px;background:#232B3A;color:#D5DAE2}
+.fx-fits li.ok svg{color:#7FC495}
+.fx-fits li.no{background:#3A2224;color:#F0B9B4}
+.fx-match-actions{display:flex;flex-wrap:wrap;gap:8px;padding:4px 10px 12px}
+.fx-btn{display:inline-flex;align-items:center;padding:9px 14px;border-radius:6px;background:#C98548;color:#0B0F18;font-weight:600;font-size:13px}
+.fx-btn.line{background:none;border:1px solid #5A6270;color:#E8EBF0}
+
+.fx-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #0D1116}
+.fx-steps li{display:flex;flex-direction:column;gap:8px;padding:24px 24px 24px 0;border-right:1px solid #CFC8B8}
+.fx-steps li+li{padding-left:24px}
+.fx-steps li:last-child{border-right:0}
+.fx-n{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:48px;line-height:.9;color:#94592A}
+.fx-steps h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:28px;line-height:1.05}
+.fx-steps p{margin:0;color:#3A424F;font-size:16px}
+
+.fx-trust{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fx-trust li{display:flex;flex-direction:column;gap:6px;padding:20px 22px;background:#FFFFFF;border:1px solid #CFC8B8;border-radius:8px}
+.fx-trust strong{font-size:17px}
+.fx-trust span{color:#3A424F;font-size:15px}
+
+.fx-partner-cta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px 48px;background:#0D1116;color:#F4F1EA;border-radius:8px;padding:32px clamp(24px,3vw,40px);scroll-margin-top:96px}
+.fx-partner-cta>div{flex:1 1 480px;display:flex;flex-direction:column;gap:10px}
+.fx-partner-cta .fx-k{color:#D99A5E}
+.fx-partner-cta h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(28px,3vw,38px);line-height:1}
+.fx-partner-cta p{margin:0;color:#C5CCD8;max-width:640px}
+
+@media (max-width: 1000px){
+  .fx-intro{grid-template-columns:1fr;gap:40px}
+  .fx-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fx-steps li{padding:24px 24px 24px 0!important;border-right:0;border-bottom:1px solid #CFC8B8}
+  .fx-steps li:nth-child(even){padding-left:24px!important;border-left:1px solid #CFC8B8}
+  .fx-trust{grid-template-columns:1fr}
+}
+@media (max-width: 600px){
+  .fx{padding:72px 20px}
+  .fx-steps{grid-template-columns:1fr}
+  .fx-steps li,.fx-steps li:nth-child(even){padding:20px 0!important;border-left:0}
+  .fx-match-part{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fx-partners>li{grid-template-columns:1fr}
+  .fx-p-lead{grid-column:1;grid-row:auto;text-align:left}
+}

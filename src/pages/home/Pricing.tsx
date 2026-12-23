@@ -23,7 +23,7 @@ export function Pricing() {
                 color: '#A7B0BF',
               }}
             >
-              05 · PRICING · PAY PER USE
+              06 · PRICING · PAY PER USE
             </div>
             <div
               style={{

@@ -1,8 +1,11 @@
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { PageShell } from '../components/PageShell';
 import { SubpageHeader } from '../components/SubpageHeader';
 
 export function ContactPage() {
+  // Fra Factory-sektionen: ?topic=partner forvælger emnet.
+  const [params] = useSearchParams();
+  const topic = params.get('topic') === 'partner' ? 'Becoming a Manufacturing Partner' : 'Choose one';
   return (
     <PageShell
       title="Contact · MoldAid"
@@ -267,6 +270,7 @@ export function ContactPage() {
                   </label>
                   <select
                     id="ct-topic"
+                    defaultValue={topic}
                     style={{
                       height: '50px',
                       boxSizing: 'border-box',
@@ -282,6 +286,7 @@ export function ContactPage() {
                     <option>A question about MoldAid Studio</option>
                     <option>The private beta</option>
                     <option>Partnership</option>
+                    <option>Becoming a Manufacturing Partner</option>
                     <option>Press</option>
                     <option>Something else</option>
                   </select>

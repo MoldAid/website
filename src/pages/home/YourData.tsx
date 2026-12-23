@@ -16,7 +16,7 @@ export function YourData() {
               color: '#5A6270',
             }}
           >
-            <span>06 · YOUR DATA</span>
+            <span>07 · YOUR DATA</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <h2

@@ -52,7 +52,7 @@ export function Resources() {
             color: '#5A6270',
           }}
         >
-          <span>07 · FLOWCHECK™</span>
+          <span>08 · FLOWCHECK™</span>
         </div>
 
         <div className="fc-intro">

@@ -8,6 +8,7 @@ const MENU: [string, string][] = [
   ['#problem', 'The Problem'],
   ['#how', 'Our solution'],
   ['#who', 'Use cases'],
+  ['#factory', 'Factory'],
   ['#pricing', 'Pricing'],
   ['#flowcheck', 'Flowcheck™'],
 ];
