@@ -52,8 +52,9 @@ export function Faq() {
                   Do I need my own printer and molding machine?
                 </summary>
                 <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
-                  MoldAid Studio is built for teams that print and mold in-house. If you don't have the equipment, tell
-                  us when you sign up and we'll help.
+                  No. With <a href="#factory">MoldAid Factory</a> (coming 2027) you design the mold in MoldAid Studio and a
+                  Manufacturing Partner prints it, fills it and ships the parts to you. Until then, tell us when you sign
+                  up and we'll help.
                 </p>
               </details>
               <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
@@ -72,15 +73,6 @@ export function Faq() {
                 <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
                   Yes. Add your resin's data and MoldAid Studio uses it for the Flowcheck™ and cost estimate. Two resins
                   are built in if you don't have your own.
-                </p>
-              </details>
-              <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
-                <summary style={{ fontWeight: '600', fontSize: '19px', padding: '18px 0' }}>
-                  I don't have a printer or molding machine. Can I still use MoldAid?
-                </summary>
-                <p style={{ margin: '0 0 20px', color: '#3A424F' }}>
-                  Yes. With <a href="#factory">MoldAid Factory</a> (coming 2027) you design the mold in MoldAid Studio and
-                  a Manufacturing Partner prints it, fills it and ships the parts to you.
                 </p>
               </details>
               <details style={{ borderBottom: '1px solid #0D1116', padding: '0' }}>
