@@ -1,17 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { SolutionsMenu, SolutionsMobile } from './SolutionsMenu';
 import './HomeHeader.css';
 
 // Menuen, i samme rækkefølge som sektionerne på forsiden. Ordene er valgt til ingeniører:
 // konkrete fagord frem for marketing-ord (25-11-2026). Ejeren 06-12-2026: problem, løsning og use cases.
+// Ejeren 23-12-2026: «Our solution» og «Factory» samles under «Solutions» med to retninger, Studio og Factory.
+// 'solutions' er pladsen for den knap; dens sektioner står i SOLUTION_HREFS.
 const MENU: [string, string][] = [
   ['#problem', 'The Problem'],
-  ['#how', 'Our solution'],
+  ['solutions', 'Solutions'],
   ['#who', 'Use cases'],
-  ['#factory', 'Factory'],
   ['#pricing', 'Pricing'],
   ['#flowcheck', 'Flowcheck™'],
 ];
+// Alle sektioner, rullemarkeringen holder øje med, i sidens rækkefølge.
+const SECTIONS = ['#problem', '#how', '#who', '#factory', '#pricing', '#flowcheck'];
 
 const UserIcon = () => (
   <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -42,7 +46,7 @@ function useActiveSection(header: React.RefObject<HTMLElement | null>) {
       const line = (header.current?.getBoundingClientRect().bottom ?? 0) + 24;
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       let found: string | null = null;
-      for (const [href] of MENU) {
+      for (const href of SECTIONS) {
         const el = document.getElementById(href.slice(1));
         if (!el) continue;
         const r = el.getBoundingClientRect();
@@ -111,17 +115,21 @@ export function HomeHeader() {
             />
           </a>
           <nav className="nav-desktop main-menu" aria-label="Main">
-            {MENU.map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                className={active === href ? 'active' : undefined}
-                aria-current={active === href ? 'location' : undefined}
-                onClick={() => choose(href)}
-              >
-                {label}
-              </a>
-            ))}
+            {MENU.map(([href, label]) =>
+              href === 'solutions' ? (
+                <SolutionsMenu key={href} active={active} onChoose={choose} />
+              ) : (
+                <a
+                  key={href}
+                  href={href}
+                  className={active === href ? 'active' : undefined}
+                  aria-current={active === href ? 'location' : undefined}
+                  onClick={() => choose(href)}
+                >
+                  {label}
+                </a>
+              ),
+            )}
           </nav>
           <div className="nav-desktop header-actions">
             <Link className="login-link" to="/login">
@@ -182,24 +190,28 @@ export function HomeHeader() {
                 textTransform: 'uppercase',
               }}
             >
-              {MENU.map(([href, label]) => (
-                <a
-                  key={href}
-                  href={href}
-                  aria-current={active === href ? 'location' : undefined}
-                  onClick={() => choose(href)}
-                  style={{
-                    display: 'block',
-                    color: active === href ? '#94592A' : '#0D1116',
-                    fontWeight: active === href ? 600 : undefined,
-                    textDecoration: 'none',
-                    padding: '15px 0',
-                    borderBottom: '1px solid #CFC8B8',
-                  }}
-                >
-                  {label}
-                </a>
-              ))}
+              {MENU.map(([href, label]) =>
+                href === 'solutions' ? (
+                  <SolutionsMobile key={href} active={active} onChoose={choose} />
+                ) : (
+                  <a
+                    key={href}
+                    href={href}
+                    aria-current={active === href ? 'location' : undefined}
+                    onClick={() => choose(href)}
+                    style={{
+                      display: 'block',
+                      color: active === href ? '#94592A' : '#0D1116',
+                      fontWeight: active === href ? 600 : undefined,
+                      textDecoration: 'none',
+                      padding: '15px 0',
+                      borderBottom: '1px solid #CFC8B8',
+                    }}
+                  >
+                    {label}
+                  </a>
+                ),
+              )}
               <Link
                 to="/login"
                 style={{

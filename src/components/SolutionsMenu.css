@@ -1,0 +1,43 @@
+/* Solutions-knappen ligner de andre menupunkter, med samme kobberfyld. */
+.sol{position:relative}
+.sol-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:#0D1116;background:linear-gradient(#A66631,#A66631) top/100% 0% no-repeat;border:0;border-radius:6px;padding:10px 17px;cursor:pointer;white-space:nowrap;transition:background-size .35s cubic-bezier(0.3,0,0.3,1),color .2s ease .05s}
+.sol-btn:hover,.sol-btn.active{background-size:100% 100%;color:#FFFFFF}
+.sol-btn:focus-visible{outline:2px solid #3578C9;outline-offset:2px}
+.sol-caret{transition:transform .2s ease}
+.sol-btn[aria-expanded="true"] .sol-caret{transform:rotate(180deg)}
+
+/* Panelet hænger fra headerens underkant. */
+.sol-panel{position:absolute;z-index:60;top:calc(100% + 21px);left:-24px;width:min(780px,calc(100vw - 40px));box-sizing:border-box;background:#F2EADC;border:1px solid #0D1116;border-radius:10px;box-shadow:0 24px 48px rgba(11,15,24,.18);padding:18px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;animation:sol-in .18s ease-out}
+.sol-panel[hidden]{display:none}
+@keyframes sol-in{from{opacity:0;transform:translateY(-6px)}}
+.sol-q{margin:2px 4px 14px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:22px;line-height:1.1;color:#0D1116}
+.sol-cards{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sol-card{height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:18px;background:#FFFFFF;border:1px solid #CFC8B8;border-radius:8px;color:#0D1116;text-decoration:none;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.sol-card:hover{border-color:#94592A;box-shadow:0 10px 24px rgba(148,89,42,.16);transform:translateY(-1px);color:#0D1116}
+.sol-card:focus-visible{outline:2px solid #3578C9;outline-offset:2px}
+.sol-card.here{border-color:#0D1116}
+.sol-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.sol-status{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:#E3EEE6;color:#1F5A33;white-space:nowrap}
+.sol-status.soon{background:#0D1116;color:#F4F1EA}
+.sol-name{font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:30px;line-height:1}
+.sol-name strong{font-weight:700}
+.sol-tagline{font-weight:600;font-size:16px}
+.sol-fit{color:#94592A;font-weight:600;font-size:14px}
+.sol-points{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;color:#3A424F;font-size:14px}
+.sol-points li{display:flex;gap:8px;align-items:baseline}
+.sol-points li::before{content:"";flex:none;width:6px;height:6px;border-radius:1px;background:#94592A;transform:translateY(-2px)}
+.sol-more{margin-top:auto;padding-top:12px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:#355F84}
+.sol-arrow{transition:transform .15s ease}
+.sol-card:hover .sol-arrow,.sol-foot-link:hover .sol-arrow{transform:translateX(3px)}
+.sol-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:12px;padding:12px 4px 2px;border-top:1px solid #CFC8B8;color:#3A424F;font-size:14px}
+.sol-foot-link{display:inline-flex;align-items:center;gap:6px;padding:8px 0;font-weight:600;color:#355F84;text-decoration:none;white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.sol-btn,.sol-caret,.sol-card,.sol-arrow{transition:none}.sol-panel{animation:none}}
+
+/* Telefonmenuen: Solutions som en gruppe med to rækker. */
+.sol-m{padding:14px 0 10px;border-bottom:1px solid #CFC8B8}
+.sol-m-h{font-size:12px;letter-spacing:.1em;color:#5A6270;margin-bottom:6px}
+.sol-m-row{display:flex;align-items:center;gap:12px;padding:10px 0;color:#0D1116;text-decoration:none;text-transform:none;letter-spacing:0;font-family:'IBM Plex Sans',system-ui,sans-serif}
+.sol-m-row.here .sol-m-name{color:#94592A}
+.sol-m-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sol-m-name{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-weight:600;font-size:16px}
+.sol-m-tag{font-size:14px;color:#3A424F}
